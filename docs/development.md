@@ -34,10 +34,10 @@ Use only repository `make` targets:
 ```bash
 make check PROJECT=flext-web
 make test PROJECT=flext-web
-make gen PROJECT=flext-web
+make check PROJECT=flext-web
 ```
 
-Use `make gen` when exports or lazy initialization need regeneration.
+Use `make check` when exports or lazy initialization need regeneration.
 
 ## Public API Rule
 

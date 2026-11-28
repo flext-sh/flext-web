@@ -32,7 +32,7 @@ architectures.
 ```bash
 make check PROJECT=flext-web
 make test PROJECT=flext-web
-make gen PROJECT=flext-web
+make check PROJECT=flext-web
 ```
 
 ## Runtime Surface
