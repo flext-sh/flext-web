@@ -77,7 +77,7 @@ assert web.stop_service().success
 ```
 ## Quality Rule
 
-Run complete checks and the native incremental Testmon route:
+Run the lint gate, the single `make check` gate and the native incremental Testmon route:
 
 ```bash
 make lints
