@@ -35,7 +35,8 @@ use `ALL=Y` with test verbs when the run must include every governed member.
 
 ```bash
 make setup
-make check CHECK_PHASE=complete
+make lints
+make check
 make tests
 ```
 

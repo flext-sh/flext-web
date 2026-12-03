@@ -16,7 +16,8 @@ use `ALL=Y` with test verbs when the run must include every governed member.
 
 ```bash
 make setup
-make check CHECK_PHASE=complete
+make lints
+make check
 python -c "from flext_web import u, web; u.Cli.print(web.get_service_status())"
 ```
 
@@ -50,4 +51,4 @@ assert web.start_service(host="127.0.0.1", port=8080).success
 - Import `web` and `settings` from the package root.
 - Use `settings.Web` for configuration.
 - Use `web.get_service_status()` for lifecycle state.
-- Run `make check CHECK_PHASE=complete` and `make tests` after code changes.
+- Run `make lints` between edits, then `make check` and `make tests`.

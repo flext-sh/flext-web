@@ -35,11 +35,12 @@ use `ALL=Y` with test verbs when the run must include every governed member.
 
 ```bash
 make setup
-make check CHECK_PHASE=complete
+make lints
+make check
 make tests
 ```
 
-In a normal local invocation, `make check CHECK_PHASE=complete` regenerates exports and lazy
+In a normal local invocation, `make check` regenerates exports and lazy
 initialization, applies repairs and formatting, and validates the result. CI and commit hooks
 validate committed output without applying those repairs.
 
@@ -76,10 +77,11 @@ assert web.stop_service().success
 ```
 ## Quality Rule
 
-Run complete checks and the native incremental Testmon route:
+Run the lint gate, the single `make check` gate and the native incremental Testmon route:
 
 ```bash
-make check CHECK_PHASE=complete
+make lints
+make check
 make tests
 ```
 
