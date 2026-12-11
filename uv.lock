@@ -415,7 +415,7 @@ wheels = [
 [[package]]
 name = "flext-cli"
 version = "0.12.1"
-source = { git = "https://github.com/flext-sh/flext-cli.git?rev=0.12.0-dev#ced05f523f68ca7e42b43916917dbe95c83d74a0" }
+source = { git = "https://github.com/flext-sh/flext-cli.git?rev=0.12.0-dev#3d3a47d384a734b5efc86d196b8365dc90aa6b8a" }
 dependencies = [
     { name = "click" },
     { name = "defusedxml" },
@@ -426,6 +426,7 @@ dependencies = [
     { name = "markdown-it-py" },
     { name = "networkx" },
     { name = "openpyxl" },
+    { name = "pydantic-settings" },
     { name = "python-docx" },
     { name = "python-pptx" },
     { name = "ruamel-yaml" },
@@ -437,7 +438,7 @@ dependencies = [
 [[package]]
 name = "flext-core"
 version = "0.12.1"
-source = { git = "https://github.com/flext-sh/flext-core.git?rev=0.12.0-dev#562d7f45d3c639ddb62acebe9ff373f7aff51cbd" }
+source = { git = "https://github.com/flext-sh/flext-core.git?rev=0.12.0-dev#7c52986f0e5c8fbb6eab72832c6945f5447188c4" }
 dependencies = [
     { name = "annotated-types" },
     { name = "packaging" },
@@ -452,7 +453,7 @@ dependencies = [
 [[package]]
 name = "flext-infra"
 version = "0.12.3"
-source = { git = "https://github.com/flext-sh/flext-infra.git?rev=0.12.0-dev#432ddd9fdbcbacc60af67834ec22e75cef734079" }
+source = { git = "https://github.com/flext-sh/flext-infra.git?rev=0.12.0-dev#6abee5fc53ba79332c698025df1ee08eff4f493b" }
 dependencies = [
     { name = "defusedxml" },
     { name = "flext-cli" },
@@ -477,7 +478,7 @@ dependencies = [
 [[package]]
 name = "flext-tests"
 version = "0.12.0"
-source = { git = "https://github.com/flext-sh/flext-tests.git?rev=0.12.0-dev#4b57d8d7c7abb83d87430f03366780880beb0cf6" }
+source = { git = "https://github.com/flext-sh/flext-tests.git?rev=0.12.0-dev#f98f3160c2abb91ba3cbc5f76b999216081b5115" }
 dependencies = [
     { name = "docker" },
     { name = "flext-cli" },
@@ -497,7 +498,6 @@ dependencies = [
     { name = "pytest-xdist" },
     { name = "python-dotenv" },
     { name = "python-on-whales" },
-    { name = "starlette" },
 ]
 
 [[package]]
@@ -1231,14 +1231,14 @@ wheels = [
 
 [[package]]
 name = "opentelemetry-api"
-version = "1.45.2"
+version = "1.45.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/19/14/cf3a6b6448849656e1e5f4e2101f3988dc6789724050096aba1bc5ccf592/opentelemetry_api-1.45.2.tar.gz", hash = "sha256:d7b0008e21e5fd61cbe7a7f34ca3b6905a78ab677d9bc395e299359c75cda6b4", size = 73277, upload-time = "2026-10-29T17:29:37.888Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/c1/6f/232335085d0f5b1fd61fcbae1099a2d433ac4d0e5ab5f8423a1a9861a8d8/opentelemetry_api-1.45.3.tar.gz", hash = "sha256:3b8b2769fffe5118a310c93639da9c02cbbcfde488866c721b0e7bc0d67a4ab5", size = 73279, upload-time = "2026-12-01T09:38:28.314Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/a9/2d/610db864d7513158cebb8f36cc88e67e73bd6c7aa1905ef18d89e1281c81/opentelemetry_api-1.45.2-py3-none-any.whl", hash = "sha256:2cbd737377e710ee740d261c94e93fa0f08e6d037c18f17513cc0a2d94479a34", size = 60335, upload-time = "2026-10-29T17:29:06.955Z" },
+    { url = "https://files.pythonhosted.org/packages/47/20/9cae605f31522831fdda12161c543b011295177d5179dcf48b3f3d89913c/opentelemetry_api-1.45.3-py3-none-any.whl", hash = "sha256:7b9fcabfdfda5167446caa86641f085915fc1eb7ea9cbd23038c861f6a3c02bf", size = 60336, upload-time = "2026-12-01T09:38:07.013Z" },
 ]
 
 [[package]]

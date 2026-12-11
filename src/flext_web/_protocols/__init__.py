@@ -28,7 +28,23 @@ if TYPE_CHECKING:
     from flext_web._protocols.web import FlextWebProtocolsWeb
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextWebProtocolsAuth": ".auth",
+    "FlextWebProtocolsBase": ".base",
+    "FlextWebProtocolsConfig": ".config",
+    "FlextWebProtocolsData": ".data",
+    "FlextWebProtocolsEntity": ".entity",
+    "FlextWebProtocolsFramework": ".framework",
+    "FlextWebProtocolsHttp": ".http",
+    "FlextWebProtocolsLifecycle": ".lifecycle",
+    "FlextWebProtocolsMonitoring": ".monitoring",
+    "FlextWebProtocolsNamespace": ".namespace",
+    "FlextWebProtocolsResponses": ".responses",
+    "FlextWebProtocolsSystem": ".system",
+    "FlextWebProtocolsTemplate": ".template",
+    "FlextWebProtocolsWeb": ".web",
+}
+__all__ = (
     "FlextWebProtocolsAuth",
     "FlextWebProtocolsBase",
     "FlextWebProtocolsConfig",
@@ -45,39 +61,4 @@ __all__: tuple[str, ...] = (
     "FlextWebProtocolsWeb",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextWebProtocolsAuth": ".auth",
-        "FlextWebProtocolsBase": ".base",
-        "FlextWebProtocolsConfig": ".config",
-        "FlextWebProtocolsData": ".data",
-        "FlextWebProtocolsEntity": ".entity",
-        "FlextWebProtocolsFramework": ".framework",
-        "FlextWebProtocolsHttp": ".http",
-        "FlextWebProtocolsLifecycle": ".lifecycle",
-        "FlextWebProtocolsMonitoring": ".monitoring",
-        "FlextWebProtocolsNamespace": ".namespace",
-        "FlextWebProtocolsResponses": ".responses",
-        "FlextWebProtocolsSystem": ".system",
-        "FlextWebProtocolsTemplate": ".template",
-        "FlextWebProtocolsWeb": ".web",
-    },
-    public_exports=__all__,
-    deferred_members=(
-        "FlextWebProtocolsAuth",
-        "FlextWebProtocolsConfig",
-        "FlextWebProtocolsData",
-        "FlextWebProtocolsEntity",
-        "FlextWebProtocolsFramework",
-        "FlextWebProtocolsHttp",
-        "FlextWebProtocolsLifecycle",
-        "FlextWebProtocolsMonitoring",
-        "FlextWebProtocolsNamespace",
-        "FlextWebProtocolsResponses",
-        "FlextWebProtocolsSystem",
-        "FlextWebProtocolsTemplate",
-        "FlextWebProtocolsWeb",
-    ),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

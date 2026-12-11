@@ -21,7 +21,16 @@ if TYPE_CHECKING:
     from flext_web.services.web import FlextWebServices
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextWebApp": ".app",
+    "FlextWebAuth": ".auth",
+    "FlextWebEntities": ".entities",
+    "FlextWebHandlers": ".handlers",
+    "FlextWebHealth": ".health",
+    "FlextWebMonitoring": ".monitoring",
+    "FlextWebServices": ".web",
+}
+__all__ = (
     "FlextWebApp",
     "FlextWebAuth",
     "FlextWebEntities",
@@ -31,17 +40,4 @@ __all__: tuple[str, ...] = (
     "FlextWebServices",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextWebApp": ".app",
-        "FlextWebAuth": ".auth",
-        "FlextWebEntities": ".entities",
-        "FlextWebHandlers": ".handlers",
-        "FlextWebHealth": ".health",
-        "FlextWebMonitoring": ".monitoring",
-        "FlextWebServices": ".web",
-    },
-    public_exports=__all__,
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
