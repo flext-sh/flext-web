@@ -16,15 +16,10 @@ if TYPE_CHECKING:
     from flext_web._models._web.request import FlextWebModelsWebRequest
 
 
-__all__: tuple[str, ...] = ("FlextWebModelsWebMessage", "FlextWebModelsWebRequest")
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextWebModelsWebMessage": ".message",
+    "FlextWebModelsWebRequest": ".request",
+}
+__all__ = ("FlextWebModelsWebMessage", "FlextWebModelsWebRequest")
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {"FlextWebModelsWebMessage": ".message", "FlextWebModelsWebRequest": ".request"},
-    public_exports=__all__,
-    deferred_members=(
-        "FlextWebModelsWebMessage",
-        "FlextWebModelsWebRequest",
-    ),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
