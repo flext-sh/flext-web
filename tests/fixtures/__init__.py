@@ -15,11 +15,7 @@ if TYPE_CHECKING:
     from tests.fixtures.auth import TestsFlextWebAuthFixture
 
 
-__all__: tuple[str, ...] = ("TestsFlextWebAuthFixture",)
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {"TestsFlextWebAuthFixture": ".auth"}
+__all__ = ("TestsFlextWebAuthFixture",)
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {"TestsFlextWebAuthFixture": ".auth"},
-    public_exports=__all__,
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

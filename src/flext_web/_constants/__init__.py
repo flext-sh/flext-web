@@ -16,15 +16,10 @@ if TYPE_CHECKING:
     from flext_web._constants.values import FlextWebConstantsValues
 
 
-__all__: tuple[str, ...] = ("FlextWebConstantsBase", "FlextWebConstantsValues")
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextWebConstantsBase": ".base",
+    "FlextWebConstantsValues": ".values",
+}
+__all__ = ("FlextWebConstantsBase", "FlextWebConstantsValues")
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {"FlextWebConstantsBase": ".base", "FlextWebConstantsValues": ".values"},
-    public_exports=__all__,
-    deferred_members=(
-        "FlextWebConstantsBase",
-        "FlextWebConstantsValues",
-    ),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

@@ -16,21 +16,10 @@ if TYPE_CHECKING:
     from flext_web._protocols._web.request import FlextWebProtocolsWebRequest
 
 
-__all__: tuple[str, ...] = (
-    "FlextWebProtocolsWebMessage",
-    "FlextWebProtocolsWebRequest",
-)
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextWebProtocolsWebMessage": ".message",
+    "FlextWebProtocolsWebRequest": ".request",
+}
+__all__ = ("FlextWebProtocolsWebMessage", "FlextWebProtocolsWebRequest")
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextWebProtocolsWebMessage": ".message",
-        "FlextWebProtocolsWebRequest": ".request",
-    },
-    public_exports=__all__,
-    deferred_members=(
-        "FlextWebProtocolsWebMessage",
-        "FlextWebProtocolsWebRequest",
-    ),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

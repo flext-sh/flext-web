@@ -22,7 +22,31 @@ if TYPE_CHECKING:
     from flext_web import c, config, d, e, h, m, main, p, r, s, settings, t, u, web, x
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "ExamplesFlextWebUtilities": ".utilities",
+    "FlextWebConstantsExamples": ".constants",
+    "FlextWebExamplesApiUsage": ".api_usage",
+    "FlextWebExamplesBasicService": ".basic_service",
+    "FlextWebModelsExamples": ".models",
+    "FlextWebProtocolsExamples": ".protocols",
+    "FlextWebTypesExamples": ".typings",
+    "c": "flext_web",
+    "config": "flext_web",
+    "d": "flext_web",
+    "e": "flext_web",
+    "h": "flext_web",
+    "m": "flext_web",
+    "main": "flext_web",
+    "p": "flext_web",
+    "r": "flext_web",
+    "s": "flext_web",
+    "settings": "flext_web",
+    "t": "flext_web",
+    "u": "flext_web",
+    "web": "flext_web",
+    "x": "flext_web",
+}
+__all__ = (
     "ExamplesFlextWebUtilities",
     "FlextWebConstantsExamples",
     "FlextWebExamplesApiUsage",
@@ -47,32 +71,4 @@ __all__: tuple[str, ...] = (
     "x",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "ExamplesFlextWebUtilities": ".utilities",
-        "FlextWebConstantsExamples": ".constants",
-        "FlextWebExamplesApiUsage": ".api_usage",
-        "FlextWebExamplesBasicService": ".basic_service",
-        "FlextWebModelsExamples": ".models",
-        "FlextWebProtocolsExamples": ".protocols",
-        "FlextWebTypesExamples": ".typings",
-        "c": "flext_web",
-        "config": "flext_web",
-        "d": "flext_web",
-        "e": "flext_web",
-        "h": "flext_web",
-        "m": "flext_web",
-        "main": "flext_web",
-        "p": "flext_web",
-        "r": "flext_web",
-        "s": "flext_web",
-        "settings": "flext_web",
-        "t": "flext_web",
-        "u": "flext_web",
-        "web": "flext_web",
-        "x": "flext_web",
-    },
-    public_exports=__all__,
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

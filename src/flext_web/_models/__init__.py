@@ -23,7 +23,18 @@ if TYPE_CHECKING:
     from flext_web._models.web import FlextWebModelsWeb
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextWebModelsAuth": ".auth",
+    "FlextWebModelsBase": ".base",
+    "FlextWebModelsConfig": ".config",
+    "FlextWebModelsEntity": ".entity",
+    "FlextWebModelsHttp": ".http",
+    "FlextWebModelsNamespace": ".namespace",
+    "FlextWebModelsResponses": ".responses",
+    "FlextWebModelsSystem": ".system",
+    "FlextWebModelsWeb": ".web",
+}
+__all__ = (
     "FlextWebModelsAuth",
     "FlextWebModelsBase",
     "FlextWebModelsConfig",
@@ -35,29 +46,4 @@ __all__: tuple[str, ...] = (
     "FlextWebModelsWeb",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextWebModelsAuth": ".auth",
-        "FlextWebModelsBase": ".base",
-        "FlextWebModelsConfig": ".config",
-        "FlextWebModelsEntity": ".entity",
-        "FlextWebModelsHttp": ".http",
-        "FlextWebModelsNamespace": ".namespace",
-        "FlextWebModelsResponses": ".responses",
-        "FlextWebModelsSystem": ".system",
-        "FlextWebModelsWeb": ".web",
-    },
-    public_exports=__all__,
-    deferred_members=(
-        "FlextWebModelsAuth",
-        "FlextWebModelsConfig",
-        "FlextWebModelsEntity",
-        "FlextWebModelsHttp",
-        "FlextWebModelsNamespace",
-        "FlextWebModelsResponses",
-        "FlextWebModelsSystem",
-        "FlextWebModelsWeb",
-    ),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

@@ -16,12 +16,10 @@ if TYPE_CHECKING:
     from flext_web._typings.web import FlextWebTypingsWeb
 
 
-__all__: tuple[str, ...] = ("FlextWebTypingsBase", "FlextWebTypingsWeb")
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextWebTypingsBase": ".base",
+    "FlextWebTypingsWeb": ".web",
+}
+__all__ = ("FlextWebTypingsBase", "FlextWebTypingsWeb")
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {"FlextWebTypingsBase": ".base", "FlextWebTypingsWeb": ".web"},
-    public_exports=__all__,
-    deferred_members=("FlextWebTypingsWeb",),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
