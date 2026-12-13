@@ -266,6 +266,25 @@ class FlextWebModelsEntity:
                 "environment": self.environment,
             }
 
+        def _enter_status(
+            self,
+            status: str,
+            event_name: str,
+        ) -> p.Result[FlextWebModelsEntity.Entity]:
+            """Move to ``status`` and record its lifecycle event.
+
+            Returns:
+                This entity, or the event-recording failure.
+
+            """
+            self.status = status
+            event_result = self.add_web_event(event_name)
+            if event_result.failure:
+                return r[FlextWebModelsEntity.Entity].fail(
+                    f"Failed to add web event: {event_result.error}",
+                )
+            return r[FlextWebModelsEntity.Entity].ok(self)
+
         def restart(self) -> p.Result[FlextWebModelsEntity.Entity]:
             """Restart the application.
 
@@ -273,26 +292,19 @@ class FlextWebModelsEntity:
                 The resulting ``p.Result[FlextWebModelsEntity.Entity]``.
 
             """
-            can_restart_validated = self.can_restart
-            if not can_restart_validated:
+            if not self.can_restart:
                 return r[FlextWebModelsEntity.Entity].fail(
                     "Cannot restart in current state",
                 )
-            starting_status = c.Web.Status.STARTING.value
-            running_status = c.Web.Status.RUNNING.value
-            self.status = starting_status
-            restart_event_result = self.add_web_event("ApplicationRestarting")
-            if restart_event_result.failure:
-                return r[FlextWebModelsEntity.Entity].fail(
-                    f"Failed to add web event: {restart_event_result.error}",
-                )
-            self.status = running_status
-            start_event_result = self.add_web_event("ApplicationStarted")
-            if start_event_result.failure:
-                return r[FlextWebModelsEntity.Entity].fail(
-                    f"Failed to add web event: {start_event_result.error}",
-                )
-            return r[FlextWebModelsEntity.Entity].ok(self)
+            return self._enter_status(
+                c.Web.Status.STARTING.value,
+                "ApplicationRestarting",
+            ).flat_map(
+                lambda _: self._enter_status(
+                    c.Web.Status.RUNNING.value,
+                    "ApplicationStarted",
+                ),
+            )
 
         def start(self) -> p.Result[FlextWebModelsEntity.Entity]:
             """Start the application.
@@ -301,17 +313,9 @@ class FlextWebModelsEntity:
                 The resulting ``p.Result[FlextWebModelsEntity.Entity]``.
 
             """
-            running_status = c.Web.Status.RUNNING.value
-            already_running = self.status == running_status
-            if already_running:
+            if self.status == c.Web.Status.RUNNING.value:
                 return r[FlextWebModelsEntity.Entity].fail("already running")
-            self.status = running_status
-            event_result = self.add_web_event("ApplicationStarted")
-            if event_result.failure:
-                return r[FlextWebModelsEntity.Entity].fail(
-                    f"Failed to add web event: {event_result.error}",
-                )
-            return r[FlextWebModelsEntity.Entity].ok(self)
+            return self._enter_status(c.Web.Status.RUNNING.value, "ApplicationStarted")
 
         def stop(self) -> p.Result[FlextWebModelsEntity.Entity]:
             """Stop the application.
@@ -320,18 +324,9 @@ class FlextWebModelsEntity:
                 The resulting ``p.Result[FlextWebModelsEntity.Entity]``.
 
             """
-            running_status = c.Web.Status.RUNNING.value
-            stopped_status = c.Web.Status.STOPPED.value
-            not_running = self.status != running_status
-            if not_running:
+            if self.status != c.Web.Status.RUNNING.value:
                 return r[FlextWebModelsEntity.Entity].fail("not running")
-            self.status = stopped_status
-            event_result = self.add_web_event("ApplicationStopped")
-            if event_result.failure:
-                return r[FlextWebModelsEntity.Entity].fail(
-                    f"Failed to add web event: {event_result.error}",
-                )
-            return r[FlextWebModelsEntity.Entity].ok(self)
+            return self._enter_status(c.Web.Status.STOPPED.value, "ApplicationStopped")
 
         def update_metrics(
             self,
