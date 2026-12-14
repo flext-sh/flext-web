@@ -10,9 +10,14 @@ import re
 from enum import IntEnum, StrEnum, unique
 from ipaddress import IPv4Address
 from types import MappingProxyType
-from typing import ClassVar
+from typing import TYPE_CHECKING
 
-from flext_cli import c, t
+from flext_cli import c
+
+if TYPE_CHECKING:
+    from typing import ClassVar
+
+    from flext_cli import t
 
 
 class FlextWebConstantsValues:

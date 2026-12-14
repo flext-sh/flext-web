@@ -16,9 +16,9 @@ use `ALL=Y` with test verbs when the run must include every governed member.
 
 ```bash
 make setup
-make lints
-make check
-python -c "from flext_web import u, web; u.Cli.print(web.get_service_status())"
+ai-hub run -- make lints
+ai-hub run -- make check
+ai-hub run -- python -c "from flext_web import u, web; u.Cli.print(web.get_service_status())"
 ```
 
 ## Settings Issues

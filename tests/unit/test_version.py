@@ -11,18 +11,8 @@ from __future__ import annotations
 
 from packaging.version import Version
 
-from flext_web import (
-    FlextWebVersion,
-    __author__,
-    __author_email__,
-    __description__,
-    __license__,
-    __title__,
-    __url__,
-    __version__,
-    __version_info__,
-)
-from tests import tm
+import flext_web
+import tests
 
 
 class TestsFlextWebVersion:
@@ -31,9 +21,9 @@ class TestsFlextWebVersion:
     @staticmethod
     def test_class_version_string() -> None:
         """The MRO-derived class version is a semantic version string."""
-        version = FlextWebVersion.__version__
-        tm.that(version, is_=str, none=False, empty=False)
-        tm.that(
+        version = flext_web.FlextWebVersion.__version__
+        tests.tm.that(version, is_=str, none=False, empty=False)
+        tests.tm.that(
             version,
             match="^\\d+\\.\\d+\\.\\d+",
             msg="Version must match semantic versioning",
@@ -42,9 +32,9 @@ class TestsFlextWebVersion:
     @staticmethod
     def test_class_version_info() -> None:
         """The MRO-derived class version info is a three-integer release tuple."""
-        version_info = FlextWebVersion.__version_info__
-        tm.that(version_info, is_=tuple, none=False, empty=False, len=3)
-        tm.that(
+        version_info = flext_web.FlextWebVersion.__version_info__
+        tests.tm.that(version_info, is_=tuple, none=False, empty=False, len=3)
+        tests.tm.that(
             version_info[0],
             is_=int,
             gt=-1,
@@ -55,15 +45,15 @@ class TestsFlextWebVersion:
     def test_class_package_metadata() -> None:
         """The version facade publishes every package metadata field."""
         info = {
-            "name": FlextWebVersion.__title__,
-            "version": FlextWebVersion.__version__,
-            "description": FlextWebVersion.__description__,
-            "author": FlextWebVersion.__author__,
-            "author_email": FlextWebVersion.__author_email__,
-            "license": FlextWebVersion.__license__,
-            "url": FlextWebVersion.__url__,
+            "name": flext_web.FlextWebVersion.__title__,
+            "version": flext_web.FlextWebVersion.__version__,
+            "description": flext_web.FlextWebVersion.__description__,
+            "author": flext_web.FlextWebVersion.__author__,
+            "author_email": flext_web.FlextWebVersion.__author_email__,
+            "license": flext_web.FlextWebVersion.__license__,
+            "url": flext_web.FlextWebVersion.__url__,
         }
-        tm.that(info, is_=dict, none=False, empty=False)
+        tests.tm.that(info, is_=dict, none=False, empty=False)
         required_keys = [
             "name",
             "version",
@@ -73,13 +63,13 @@ class TestsFlextWebVersion:
             "license",
             "url",
         ]
-        tm.that(
+        tests.tm.that(
             info,
             has=required_keys,
             msg="Package info must contain all required keys",
         )
         for key in required_keys:
-            tm.that(
+            tests.tm.that(
                 info[key],
                 is_=str,
                 none=False,
@@ -89,41 +79,47 @@ class TestsFlextWebVersion:
     @staticmethod
     def test_version_format() -> None:
         """The exported version info matches the PEP 440 release triple."""
-        tm.that(__version_info__, eq=Version(__version__).release)
+        tests.tm.that(
+            flext_web.__version_info__, eq=Version(flext_web.__version__).release
+        )
 
     @staticmethod
     def test_module_level_exports() -> None:
         """Test module-level version exports are consistent with class."""
-        tm.that(
-            __version__,
+        tests.tm.that(
+            flext_web.__version__,
             is_=str,
             none=False,
             empty=False,
             match="^\\d+\\.\\d+\\.\\d+",
         )
-        tm.that(__version_info__, is_=tuple, none=False, empty=False, len=3)
-        tm.that(
-            __version__,
-            eq=FlextWebVersion.__version__,
+        tests.tm.that(
+            flext_web.__version_info__, is_=tuple, none=False, empty=False, len=3
+        )
+        tests.tm.that(
+            flext_web.__version__,
+            eq=flext_web.FlextWebVersion.__version__,
             msg="Module export must match the version facade",
         )
-        tm.that(
-            __version_info__,
-            eq=FlextWebVersion.__version_info__,
+        tests.tm.that(
+            flext_web.__version_info__,
+            eq=flext_web.FlextWebVersion.__version_info__,
             msg="Module export must match the version facade",
         )
 
     @staticmethod
     def test_metadata_constants() -> None:
         """Test that metadata constants are properly defined."""
-        tm.that(__title__, is_=str)
-        tm.that(__description__, is_=str)
-        tm.that(__author__, is_=str)
-        tm.that(__author_email__, is_=str)
-        tm.that(__license__, is_=str)
-        tm.that(__url__, is_=str)
-        tm.that(__title__, empty=False)
-        tm.that(__description__, empty=False)
-        tm.that(__license__, is_=str)
-        if __url__:
-            tm.ok("://" in __url__ or __url__.startswith("http"))
+        tests.tm.that(flext_web.__title__, is_=str)
+        tests.tm.that(flext_web.__description__, is_=str)
+        tests.tm.that(flext_web.__author__, is_=str)
+        tests.tm.that(flext_web.__author_email__, is_=str)
+        tests.tm.that(flext_web.__license__, is_=str)
+        tests.tm.that(flext_web.__url__, is_=str)
+        tests.tm.that(flext_web.__title__, empty=False)
+        tests.tm.that(flext_web.__description__, empty=False)
+        tests.tm.that(flext_web.__license__, is_=str)
+        if flext_web.__url__:
+            tests.tm.ok(
+                "://" in flext_web.__url__ or flext_web.__url__.startswith("http")
+            )

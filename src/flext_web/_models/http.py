@@ -9,11 +9,15 @@ from __future__ import annotations
 from collections.abc import Mapping
 from datetime import datetime
 from types import MappingProxyType
-from typing import Annotated
+from typing import TYPE_CHECKING, Annotated
 
-from flext_cli import m, r, u
+from flext_cli import m, r
+from flext_core import u
 
-from flext_web import c, p, t
+from flext_web import c, t
+
+if TYPE_CHECKING:
+    from flext_web import p
 
 
 class FlextWebModelsHttp:

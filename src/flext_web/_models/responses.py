@@ -11,7 +11,8 @@ from typing import Annotated
 
 from flext_cli import m
 
-from flext_web import c, t
+import flext_web
+from flext_web import t
 
 
 class FlextWebModelsResponses:
@@ -45,7 +46,7 @@ class FlextWebModelsResponses:
         @property
         def running(self) -> bool:
             """Whether the projected application is running."""
-            is_running: bool = self.status == c.Web.Status.RUNNING.value
+            is_running: bool = self.status == flext_web.c.Web.Status.RUNNING.value
             return is_running
 
     class HealthResponse(m.Value):

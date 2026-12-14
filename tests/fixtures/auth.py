@@ -38,8 +38,9 @@ from collections.abc import (
     MutableSequence,
     Sequence,
 )
-from flext_web import FlextWebSettings
-from tests import c, m, p
+import flext_web
+import tests
+from tests import c, p
 
 
 class TestsFlextWebAuthFixture:
@@ -55,7 +56,7 @@ class TestsFlextWebAuthFixture:
                 and FLEXT_WEB_WEB__AUTH_PASSWORD.
 
         """
-        web_settings = FlextWebSettings.fetch_global()
+        web_settings = flext_web.FlextWebSettings.fetch_global()
         auth_username = web_settings.Web.auth_username
         auth_password = web_settings.Web.auth_password
         if not auth_username or not auth_password:
@@ -64,7 +65,7 @@ class TestsFlextWebAuthFixture:
                 "FLEXT_WEB_WEB__AUTH_PASSWORD"
             )
             raise RuntimeError(msg)
-        self.credentials = m.Web.Credentials(
+        self.credentials = tests.m.Web.Credentials(
             username=auth_username,
             password=auth_password,
         )
