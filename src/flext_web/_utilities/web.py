@@ -6,12 +6,20 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from collections.abc import MutableMapping, Sequence
-from typing import TYPE_CHECKING, ClassVar
+from collections.abc import Sequence
+from typing import TYPE_CHECKING
 
 from flext_cli import r, u
 
-from flext_web import c, p, t
+import flext_web
+from flext_web import t
+
+if TYPE_CHECKING:
+    from collections.abc import MutableMapping
+    from typing import ClassVar
+
+    from flext_web import p
+
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -37,7 +45,9 @@ class FlextWebUtilitiesWeb:
     def protocol(*, ssl_enabled: bool) -> str:
         """Return the wire protocol selected by the TLS flag."""
         selected: str = (
-            c.Web.DEFAULT_HTTPS_PROTOCOL if ssl_enabled else c.Web.DEFAULT_HTTP_PROTOCOL
+            flext_web.c.Web.DEFAULT_HTTPS_PROTOCOL
+            if ssl_enabled
+            else flext_web.c.Web.DEFAULT_HTTP_PROTOCOL
         )
         return selected
 
@@ -119,7 +129,7 @@ class FlextWebUtilitiesWeb:
                 "name": name,
                 "host": host,
                 "port": port,
-                "status": c.Web.Status.STOPPED.value,
+                "status": flext_web.c.Web.Status.STOPPED.value,
                 "created_at": u.generate_iso_timestamp(),
             }
             registry[app_id] = payload
@@ -137,7 +147,7 @@ class FlextWebUtilitiesWeb:
             if payload_result.failure:
                 return r[t.Web.ResponseDict].fail(payload_result.error)
             payload = payload_result.value
-            payload["status"] = c.Web.Status.RUNNING.value
+            payload["status"] = flext_web.c.Web.Status.RUNNING.value
             FlextWebUtilitiesWeb.apps_registry[app_id] = payload
             return r[t.Web.ResponseDict].ok(payload)
 
@@ -153,7 +163,7 @@ class FlextWebUtilitiesWeb:
             if payload_result.failure:
                 return r[t.Web.ResponseDict].fail(payload_result.error)
             payload = payload_result.value
-            payload["status"] = c.Web.Status.STOPPED.value
+            payload["status"] = flext_web.c.Web.Status.STOPPED.value
             FlextWebUtilitiesWeb.apps_registry[app_id] = payload
             return r[t.Web.ResponseDict].ok(payload)
 
@@ -237,11 +247,11 @@ class FlextWebUtilitiesWeb:
             """Return the service health payload from runtime state."""
             running = FlextWebUtilitiesWeb.service_state["service_running"]
             status_value = (
-                c.Web.ResponseStatus.OPERATIONAL.value
+                flext_web.c.Web.ResponseStatus.OPERATIONAL.value
                 if running
-                else c.Web.Status.STOPPED.value
+                else flext_web.c.Web.Status.STOPPED.value
             )
-            return {"status": status_value, "service": c.Web.SERVICE_NAME}
+            return {"status": status_value, "service": flext_web.c.Web.SERVICE_NAME}
 
         @staticmethod
         def web_metrics() -> t.Web.ResponseDict:

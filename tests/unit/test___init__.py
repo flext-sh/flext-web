@@ -14,8 +14,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 
 import flext_web
-from flext_web import __version__, __version_info__, web
-from tests import tm
+import tests
 
 
 class TestsFlextWebInit:
@@ -24,8 +23,8 @@ class TestsFlextWebInit:
     @staticmethod
     def test_version_string_matches_version_info() -> None:
         """__version__ is the dotted join of the numeric __version_info__ parts."""
-        numeric_prefix = ".".join(str(part) for part in __version_info__)
-        tm.ok(__version__.startswith(numeric_prefix))
+        numeric_prefix = ".".join(str(part) for part in flext_web.__version_info__)
+        tests.tm.ok(flext_web.__version__.startswith(numeric_prefix))
 
     @staticmethod
     def test_all_exports_match() -> None:
@@ -38,19 +37,19 @@ class TestsFlextWebInit:
         structure.
         """
         module_all: Sequence[str] = getattr(flext_web, "__all__", [])
-        tm.that(list(module_all), eq=sorted(set(module_all)))
-        tm.ok(all(hasattr(flext_web, name) for name in module_all))
+        tests.tm.that(list(module_all), eq=sorted(set(module_all)))
+        tests.tm.ok(all(hasattr(flext_web, name) for name in module_all))
 
     @staticmethod
     def test_public_web_surface_executes() -> None:
         """The `web` facade actually runs a real operation end to end."""
-        health = web.health_status()
-        tm.ok(health)
-        tm.that(health.value.service, eq="flext-web")
+        health = flext_web.web.health_status()
+        tests.tm.ok(health)
+        tests.tm.that(health.value.service, eq="flext-web")
 
     @staticmethod
     def test_facade_aliases_resolve_to_real_namespaces() -> None:
         """Each alias resolves and exposes its Web namespace attribute."""
         for alias_name in ("c", "t", "p", "m", "u"):
             alias = getattr(flext_web, alias_name)
-            tm.ok(hasattr(alias, "Web"))
+            tests.tm.ok(hasattr(alias, "Web"))

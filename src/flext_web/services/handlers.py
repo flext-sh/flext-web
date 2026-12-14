@@ -9,7 +9,8 @@ from __future__ import annotations
 
 from typing import ClassVar, override
 
-from flext_web import __version__, c, m, p, r, s, settings, u
+import flext_web
+from flext_web import m, p, s, settings
 
 
 class FlextWebHandlers(s):
@@ -50,14 +51,16 @@ class FlextWebHandlers(s):
             name=name,
             port=port,
             host=host,
-            status=c.Web.Status.STOPPED.value,
-            environment=c.Web.Name.DEVELOPMENT.value,
+            status=flext_web.c.Web.Status.STOPPED.value,
+            environment=flext_web.c.Web.Name.DEVELOPMENT.value,
             debug_mode=False,
             metrics={},
             web_events=[],
             domain_events=[],
         )
-        return app.validate_business_rules().flat_map(lambda _: r[p.Web.Entity].ok(app))
+        return app.validate_business_rules().flat_map(
+            lambda _: flext_web.r[p.Web.Entity].ok(app)
+        )
 
     @classmethod
     def handle_start_app(cls, app: p.Web.Entity) -> p.Result[p.Web.Entity]:
@@ -93,13 +96,17 @@ class FlextWebHandlers(s):
         r containing detailed system information.
 
         """
-        return r[p.Web.SystemInfo].ok(
+        return flext_web.r[p.Web.SystemInfo].ok(
             m.Web.SystemInfo(
                 service_name="FLEXT Web Interface",
                 service_type="web_api",
                 architecture="fastapi_clean_architecture",
                 patterns=["CQRS", "Clean Architecture", "Domain-Driven Design"],
-                integrations=["flext-core", "pydantic", c.Web.FRAMEWORK_FASTAPI],
+                integrations=[
+                    "flext-core",
+                    "pydantic",
+                    flext_web.c.Web.FRAMEWORK_FASTAPI,
+                ],
                 capabilities=[
                     "application_management",
                     "health_monitoring",
@@ -117,16 +124,16 @@ class FlextWebHandlers(s):
         r containing health status information.
 
         """
-        return r[p.Web.HealthStatus].ok(
+        return flext_web.r[p.Web.HealthStatus].ok(
             m.Web.HealthStatus(
-                status=c.Web.ResponseStatus.HEALTHY.value,
-                service=c.Web.SERVICE_NAME,
-                version=__version__,
-                timestamp=u.generate_iso_timestamp(),
+                status=flext_web.c.Web.ResponseStatus.HEALTHY.value,
+                service=flext_web.c.Web.SERVICE_NAME,
+                version=flext_web.__version__,
+                timestamp=flext_web.u.generate_iso_timestamp(),
                 components={
-                    "web_service": c.Web.ResponseStatus.OPERATIONAL.value,
-                    "configuration": c.Web.MESSAGE_CONFIG_LOADED,
-                    "handlers": c.Web.MESSAGE_HANDLERS_REGISTERED,
+                    "web_service": flext_web.c.Web.ResponseStatus.OPERATIONAL.value,
+                    "configuration": flext_web.c.Web.MESSAGE_CONFIG_LOADED,
+                    "handlers": flext_web.c.Web.MESSAGE_HANDLERS_REGISTERED,
                 },
             ),
         )
@@ -140,7 +147,7 @@ class FlextWebHandlers(s):
             failure contains error message
 
         """
-        return r[bool].ok(value=True)
+        return flext_web.r[bool].ok(value=True)
 
 
 __all__: list[str] = ["FlextWebHandlers"]

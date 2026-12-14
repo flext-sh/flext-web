@@ -13,7 +13,12 @@ from typing import TYPE_CHECKING, override
 
 from fastapi import FastAPI
 
-from flext_web import c, m, p, r, s, t, u
+import flext_web
+from flext_web import p, s
+
+if TYPE_CHECKING:
+    from flext_web import t
+
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -42,7 +47,7 @@ class FlextWebApp(s):
 
         """
         self.logger.info("FlextWebApp service executed successfully")
-        return r[bool].ok(value=True)
+        return flext_web.r[bool].ok(value=True)
 
     class FastAPIFactory:
         """FastAPI application factory with flext-core integration.
@@ -65,12 +70,12 @@ class FlextWebApp(s):
             failure contains detailed error message
 
             """
-            default_config = m.Web.FastAPIAppConfig(
+            default_config = flext_web.m.Web.FastAPIAppConfig(
                 title="FastAPI",
-                description=c.Web.API_DEFAULT_DESCRIPTION,
-                docs_url=c.Web.API_DOCS_URL,
-                redoc_url=c.Web.API_REDOC_URL,
-                openapi_url=c.Web.API_OPENAPI_URL,
+                description=flext_web.c.Web.API_DEFAULT_DESCRIPTION,
+                docs_url=flext_web.c.Web.API_DOCS_URL,
+                redoc_url=flext_web.c.Web.API_REDOC_URL,
+                openapi_url=flext_web.c.Web.API_OPENAPI_URL,
             )
             final_config = settings if settings is not None else default_config
             title: str = final_config.title or "FastAPI"
@@ -78,9 +83,11 @@ class FlextWebApp(s):
             description: str = (
                 final_config.description or "FlextWeb FastAPI Application"
             )
-            docs_url: str = final_config.docs_url or c.Web.API_DOCS_URL
-            redoc_url: str = final_config.redoc_url or c.Web.API_REDOC_URL
-            openapi_url: str = final_config.openapi_url or c.Web.API_OPENAPI_URL
+            docs_url: str = final_config.docs_url or flext_web.c.Web.API_DOCS_URL
+            redoc_url: str = final_config.redoc_url or flext_web.c.Web.API_REDOC_URL
+            openapi_url: str = (
+                final_config.openapi_url or flext_web.c.Web.API_OPENAPI_URL
+            )
             try:
                 app = FastAPI(
                     title=title,
@@ -90,10 +97,10 @@ class FlextWebApp(s):
                     redoc_url=redoc_url,
                     openapi_url=openapi_url,
                 )
-            except c.EXC_OS_RUNTIME_TYPE as exc:
+            except flext_web.c.EXC_OS_RUNTIME_TYPE as exc:
                 error_msg = f"Failed to create FastAPI application: {exc}"
-                return r[FastAPI].fail(error_msg)
-            return r[FastAPI].ok(app)
+                return flext_web.r[FastAPI].fail(error_msg)
+            return flext_web.r[FastAPI].ok(app)
 
     @staticmethod
     def _configure_fastapi_endpoints(
@@ -149,18 +156,18 @@ class FlextWebApp(s):
         failure contains detailed error message
 
         """
-        fastapi_config = settings or m.Web.FastAPIAppConfig(
+        fastapi_config = settings or flext_web.m.Web.FastAPIAppConfig(
             title=self.settings.Web.app_name,
             version=self.settings.Web.version,
-            description=c.Web.API_DEFAULT_DESCRIPTION,
-            docs_url=c.Web.API_DOCS_URL,
-            redoc_url=c.Web.API_REDOC_URL,
-            openapi_url=c.Web.API_OPENAPI_URL,
+            description=flext_web.c.Web.API_DEFAULT_DESCRIPTION,
+            docs_url=flext_web.c.Web.API_DOCS_URL,
+            redoc_url=flext_web.c.Web.API_REDOC_URL,
+            openapi_url=flext_web.c.Web.API_OPENAPI_URL,
         )
         factory_payload = (
             factory_config
             if factory_config is not None
-            else m.Web.FastAPIAppConfig(
+            else flext_web.m.Web.FastAPIAppConfig(
                 title=fastapi_config.title,
                 version=fastapi_config.version,
                 description=fastapi_config.description,
@@ -207,9 +214,9 @@ class FlextWebApp(s):
 
                 """
                 return {
-                    "status": c.Web.ResponseStatus.HEALTHY.value,
-                    "service": c.Web.SERVICE_NAME,
-                    "timestamp": u.generate_iso_timestamp(),
+                    "status": flext_web.c.Web.ResponseStatus.HEALTHY.value,
+                    "service": flext_web.c.Web.SERVICE_NAME,
+                    "timestamp": flext_web.u.generate_iso_timestamp(),
                 }
 
             return health_check
@@ -236,12 +243,12 @@ class FlextWebApp(s):
 
                 """
                 return {
-                    "service": c.Web.SERVICE_NAME,
+                    "service": flext_web.c.Web.SERVICE_NAME,
                     "title": settings.title,
                     "version": settings.version,
                     "description": settings.description,
                     "debug": settings.debug,
-                    "timestamp": u.generate_iso_timestamp(),
+                    "timestamp": flext_web.u.generate_iso_timestamp(),
                 }
 
             return info_handler

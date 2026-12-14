@@ -8,12 +8,15 @@ from __future__ import annotations
 
 import socket
 from threading import Lock
-from typing import ClassVar
+from typing import TYPE_CHECKING
 
 from flext_tests import FlextTestsUtilities
 
 from flext_web import FlextWebUtilities
 from tests import c
+
+if TYPE_CHECKING:
+    from typing import ClassVar
 
 
 class TestsFlextWebUtilities(FlextWebUtilities, FlextTestsUtilities):

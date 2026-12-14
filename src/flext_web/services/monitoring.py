@@ -6,7 +6,8 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from flext_web import c, m, p, r, t
+import flext_web
+from flext_web import p, t
 from flext_web.services import FlextWebHealth
 
 
@@ -21,7 +22,7 @@ class FlextWebMonitoring(FlextWebHealth):
             The resulting ``p.Result[t.Web.ResponseDict]``.
 
         """
-        return r[t.Web.ResponseDict].ok({
+        return flext_web.r[t.Web.ResponseDict].ok({
             "application_management": ["create_app", "fetch_app", "list_apps"],
             "framework_management": ["create_fastapi_app"],
             "service_management": ["start_service", "stop_service"],
@@ -41,9 +42,9 @@ class FlextWebMonitoring(FlextWebHealth):
 
     def service_status(self) -> p.Result[p.Web.ServiceResponse]:
         """Return service status using protocol runtime state and settings."""
-        return r[p.Web.ServiceResponse].ok(
-            m.Web.ServiceResponse(
-                service=c.Web.SERVICE_NAME_API,
+        return flext_web.r[p.Web.ServiceResponse].ok(
+            flext_web.m.Web.ServiceResponse(
+                service=flext_web.c.Web.SERVICE_NAME_API,
                 capabilities=[
                     "http_services_available",
                     "fastapi_support",
