@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import ipaddress
 
+import flext_infra
+
 import flext_web
 import tests
 
@@ -47,7 +49,7 @@ class TestsFlextWebConfig:
     @staticmethod
     def test_validation_host_empty() -> None:
         """Empty hosts fail namespaced validation."""
-        with tests.u.Tests.raises(tests.c.ValidationError):
+        with flext_infra.FlextInfraTestRunner.nodes.raises(tests.c.ValidationError):
             _ = flext_web.web.settings.clone(Web={"host": ""})
 
     @staticmethod
@@ -59,13 +61,13 @@ class TestsFlextWebConfig:
     @staticmethod
     def test_validation_port_out_of_range() -> None:
         """Invalid ports fail namespaced validation."""
-        with tests.u.Tests.raises(tests.c.ValidationError):
+        with flext_infra.FlextInfraTestRunner.nodes.raises(tests.c.ValidationError):
             _ = flext_web.web.settings.clone(Web={"port": 70000})
 
     @staticmethod
     def test_validation_secret_key_too_short() -> None:
         """Short secret keys fail namespaced validation."""
-        with tests.u.Tests.raises(tests.c.ValidationError):
+        with flext_infra.FlextInfraTestRunner.nodes.raises(tests.c.ValidationError):
             _ = flext_web.web.settings.clone(
                 Web={
                     "secret_key": "x" * (tests.c.Web.SECURITY_MIN_SECRET_KEY_LENGTH - 1)

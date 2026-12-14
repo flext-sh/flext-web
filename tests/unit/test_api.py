@@ -6,6 +6,8 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+import flext_infra
+
 import flext_web
 import tests
 
@@ -33,11 +35,11 @@ class TestsFlextWebApi:
     @staticmethod
     def test_settings_factory_rejects_invalid_values() -> None:
         """Invalid settings fail validation without xfail wrappers."""
-        with tests.u.Tests.raises(tests.c.ValidationError):
+        with flext_infra.FlextInfraTestRunner.nodes.raises(tests.c.ValidationError):
             _ = flext_web.web.settings.clone(
                 Web={"host": "localhost", "port": -1}, debug=True
             )
-        with tests.u.Tests.raises(tests.c.ValidationError):
+        with flext_infra.FlextInfraTestRunner.nodes.raises(tests.c.ValidationError):
             _ = flext_web.web.settings.clone(Web={"host": "", "port": 8080})
 
     @staticmethod

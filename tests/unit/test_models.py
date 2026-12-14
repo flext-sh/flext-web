@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import ipaddress
 
+import flext_infra
 import pytest
 
 import flext_web
@@ -80,9 +81,9 @@ class TestsFlextWebModelsAppUnit:
         """Test WebApp name validation."""
         app = tests.m.Web.Entity(id="test-id", name="valid-app-name")
         tests.tm.that(app.name, eq="valid-app-name")
-        with tests.u.Tests.raises(tests.m.ValidationError):
+        with flext_infra.FlextInfraTestRunner.nodes.raises(tests.m.ValidationError):
             _ = tests.m.Web.Entity(id="test-id", name="ab")
-        with tests.u.Tests.raises(tests.m.ValidationError):
+        with flext_infra.FlextInfraTestRunner.nodes.raises(tests.m.ValidationError):
             _ = tests.m.Web.Entity(id="test-id", name="a" * 101)
 
     @staticmethod
@@ -90,7 +91,7 @@ class TestsFlextWebModelsAppUnit:
         """Test WebApp name validation for reserved names."""
         reserved_names = ["root", "api", "system", "settings", "health"]
         for name in reserved_names:
-            with tests.u.Tests.raises(tests.m.ValidationError):
+            with flext_infra.FlextInfraTestRunner.nodes.raises(tests.m.ValidationError):
                 _ = tests.m.Web.Entity(id="test-id", name=name)
 
     @staticmethod
@@ -103,7 +104,7 @@ class TestsFlextWebModelsAppUnit:
             "'; DROP TABLE users; --",
         ]
         for name in dangerous_names:
-            with tests.u.Tests.raises(tests.m.ValidationError):
+            with flext_infra.FlextInfraTestRunner.nodes.raises(tests.m.ValidationError):
                 _ = tests.m.Web.Entity(id="test-id", name=name)
 
     @staticmethod
@@ -111,9 +112,9 @@ class TestsFlextWebModelsAppUnit:
         """Test WebApp port validation."""
         app = tests.m.Web.Entity(id="test-id", name="test-app", port=8080)
         tests.tm.that(app.port, eq=8080)
-        with tests.u.Tests.raises(tests.m.ValidationError):
+        with flext_infra.FlextInfraTestRunner.nodes.raises(tests.m.ValidationError):
             _ = tests.m.Web.Entity(id="test-id", name="test-app", port=0)
-        with tests.u.Tests.raises(tests.m.ValidationError):
+        with flext_infra.FlextInfraTestRunner.nodes.raises(tests.m.ValidationError):
             _ = tests.m.Web.Entity(id="test-id", name="test-app", port=70000)
 
     @staticmethod
@@ -121,7 +122,7 @@ class TestsFlextWebModelsAppUnit:
         """Test WebApp status validation."""
         app = tests.m.Web.Entity(id="test-id", name="test-app", status="running")
         tests.tm.that(app.status, eq="running")
-        with tests.u.Tests.raises(tests.m.ValidationError):
+        with flext_infra.FlextInfraTestRunner.nodes.raises(tests.m.ValidationError):
             _ = tests.m.Web.Entity(id="test-id", name="test-app", status="invalid")
 
     @staticmethod
@@ -187,13 +188,13 @@ class TestsFlextWebModelsAppUnit:
         """Test validate_name with max_length validation."""
         max_length = c.Web.VALIDATION_NAME_LENGTH_RANGE[1]
         long_name = "a" * (max_length + 1)
-        with tests.u.Tests.raises(tests.m.ValidationError):
+        with flext_infra.FlextInfraTestRunner.nodes.raises(tests.m.ValidationError):
             _ = tests.m.Web.Entity(
                 id="test-id", name=long_name, host="localhost", port=8080
             )
 
     @staticmethod
-    @c.Tests.MARK.parametrize(
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
         ("name", "host", "port", "should_succeed"),
         [
             ("test-app", "localhost", 8080, True),
@@ -259,7 +260,7 @@ class TestsFlextWebModelsAppUnit:
         )
         tests.tm.that(app.host, eq=long_hostname)
 
-        with tests.u.Tests.raises(tests.m.ValidationError):
+        with flext_infra.FlextInfraTestRunner.nodes.raises(tests.m.ValidationError):
             _ = tests.m.Web.Entity(id="test-id", name="x", host="localhost", port=8080)
 
         max_name = "x" * 100
@@ -268,7 +269,7 @@ class TestsFlextWebModelsAppUnit:
         )
         tests.tm.that(app.name, eq=max_name)
 
-        with tests.u.Tests.raises(tests.m.ValidationError):
+        with flext_infra.FlextInfraTestRunner.nodes.raises(tests.m.ValidationError):
             _ = tests.m.Web.Entity(
                 id="test-id", name="x" * 101, host="localhost", port=8080
             )
@@ -287,7 +288,7 @@ class TestsFlextWebModelsAppUnit:
             "system",
         ]
         for dangerous_name in dangerous_patterns:
-            with tests.u.Tests.raises(tests.m.ValidationError):
+            with flext_infra.FlextInfraTestRunner.nodes.raises(tests.m.ValidationError):
                 _ = tests.m.Web.Entity(
                     id="test-id",
                     name=dangerous_name,
