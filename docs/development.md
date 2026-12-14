@@ -35,9 +35,9 @@ use `ALL=Y` with test verbs when the run must include every governed member.
 
 ```bash
 make setup
-make lints
-make check
-make tests
+ai-hub run -- make lints
+ai-hub run -- make check
+ai-hub run -- make tests
 ```
 
 In a normal local invocation, `make check` regenerates exports and lazy
@@ -80,9 +80,9 @@ assert web.stop_service().success
 Run the lint gate, the single `make check` gate and the native incremental Testmon route:
 
 ```bash
-make lints
-make check
-make tests
+ai-hub run -- make lints
+ai-hub run -- make check
+ai-hub run -- make tests
 ```
 
 Use `make tests-full` when complete test-inventory qualification is required.
