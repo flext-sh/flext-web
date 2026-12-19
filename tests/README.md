@@ -40,9 +40,9 @@ tests/
 ## Running
 
 ```bash
-make test
-make test FILE=tests/unit/test___init__.py
-make test FILE=tests/integration/test_examples.py
+make tests
+make tests TESTS=tests/unit/test___init__.py
+make tests TESTS=tests/integration/test_examples.py
 make check
 make check FILES="src/flext_web/api.py tests/unit/test___init__.py"
 ```
