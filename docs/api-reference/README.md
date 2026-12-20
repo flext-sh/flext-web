@@ -27,8 +27,8 @@ This section is generated from public exports and real docstrings.
 
 ## Surface Summary
 
-- Primary facades: `FlextWeb`, `FlextWebCli`, `FlextWebConfig`, `FlextWebConstants`,
-  `FlextWebModels`, `FlextWebModelsNamespace` (+6 more)
+- Primary facades: `FlextWebVersion`, `FlextWebConfig`, `FlextWebSettings`, `FlextWeb`,
+  `FlextWebServiceBase`, `FlextWebCli` (+6 more)
 - Generated module pages: `8`
 
 Back to [project docs](../index.md).

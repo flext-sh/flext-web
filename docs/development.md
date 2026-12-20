@@ -6,6 +6,8 @@
 - [Development Workflow](#development-workflow)
 - [Public API Rule](#public-api-rule)
 - [Settings Rule](#settings-rule)
+- [Service Rule](#service-rule)
+- [Quality Rule](#quality-rule)
 
 <!-- TOC END -->
 
