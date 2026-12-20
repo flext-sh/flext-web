@@ -6,6 +6,7 @@
 - [Implementation Map](#implementation-map)
 - [Development Commands](#development-commands)
 - [Runtime Surface](#runtime-surface)
+- [Contribution Guardrails](#contribution-guardrails)
 
 <!-- TOC END -->
 
