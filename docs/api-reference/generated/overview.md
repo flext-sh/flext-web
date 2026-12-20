@@ -19,13 +19,12 @@
   :: Typed
 - Project class: `domain`
 - Keywords: `enterprise`, `fastapi`, `flext`, `frontend`, `typed`, `web`
-- Main facades: `FlextWeb`, `FlextWebCli`, `FlextWebConfig`, `FlextWebConstants`,
-  `FlextWebModels`, `FlextWebModelsNamespace`, `FlextWebProtocols`,
-  `FlextWebServiceBase` (+4 more)
-- Alias exports: `c`, `d`, `e`, `h`, `m`, `p`, `r`, `s`, `t`, `u`, `x`
-- Public symbol exports: `FlextWeb`, `FlextWebCli`, `FlextWebConfig`,
-  `FlextWebConstants`, `FlextWebModels`, `FlextWebModelsNamespace`, `FlextWebProtocols`,
-  `FlextWebServiceBase`, `FlextWebSettings`, `FlextWebTypes` (+6 more)
+- Main facades: `FlextWebVersion`, `FlextWebConfig`, `FlextWebSettings`, `FlextWeb`,
+  `FlextWebServiceBase`, `FlextWebCli`, `FlextWebConstants`, `FlextWebModels` (+4 more)
+- Alias exports: `s`, `c`, `m`, `p`, `t`, `u`, `d`, `e`, `h`, `r`, `x`
+- Public symbol exports: `FlextWebVersion`, `FlextWebConfig`, `config`,
+  `FlextWebSettings`, `settings`, `FlextWeb`, `web`, `FlextWebServiceBase`,
+  `FlextWebCli`, `main` (+6 more)
 - Exported module shortcuts: *none*
 - Generated module pages: `8`
 

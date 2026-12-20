@@ -6,6 +6,7 @@
 - [Implementation Map](#implementation-map)
 - [Development Commands](#development-commands)
 - [Runtime Surface](#runtime-surface)
+- [Contribution Guardrails](#contribution-guardrails)
 
 <!-- TOC END -->
 
@@ -48,7 +49,7 @@ complete selected inventory, adding `ALL=Y` in a workspace to include its member
 ```python
 from flext_web import web
 
-web.settings
+web_settings = web.settings
 web.create_fastapi_app()
 web.create_app(...)
 web.start_app(...)

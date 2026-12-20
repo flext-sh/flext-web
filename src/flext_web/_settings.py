@@ -84,8 +84,8 @@ class FlextWebSettings(FlextCliSettings):
         )
 
 
-if TYPE_CHECKING:
-    settings: FlextWebSettings
+settings: FlextWebSettings
+"""The process-wide validated settings singleton; resolved on first read."""
 
 
 def __getattr__(name: str) -> FlextWebSettings:
