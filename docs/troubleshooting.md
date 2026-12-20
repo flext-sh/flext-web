@@ -4,6 +4,8 @@
 
 - [Import Errors](#import-errors)
 - [Settings Issues](#settings-issues)
+- [Runtime Issues](#runtime-issues)
+- [Quick Checks](#quick-checks)
 
 <!-- TOC END -->
 

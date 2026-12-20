@@ -9,8 +9,6 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
-
 from flext_web.services import FlextWebApp, FlextWebHandlers, FlextWebServices
 
 
@@ -18,8 +16,8 @@ class FlextWeb(FlextWebApp, FlextWebServices, FlextWebHandlers):
     """Canonical public facade composed via MRO."""
 
 
-if TYPE_CHECKING:
-    web: FlextWeb
+web: FlextWeb
+"""The process-wide web facade singleton; resolved on first read."""
 
 
 def __getattr__(name: str) -> FlextWeb:
