@@ -13,8 +13,7 @@ from typing import TYPE_CHECKING, Annotated, override
 import uvicorn
 from flext_cli import cli
 
-import flext_web
-from flext_web import m, p, s
+from flext_web import FlextWebSettings, m, p, r, s, settings, web
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -57,17 +56,15 @@ class FlextWebCli:
                 web_overrides["host"] = self.host
             if self.port is not None:
                 web_overrides["port"] = self.port
-            settings_result = flext_web.r[
-                flext_web.FlextWebSettings
-            ].create_from_callable(
-                lambda: flext_web.settings.clone(Web=web_overrides, debug=debug_value),
+            settings_result = r[FlextWebSettings].create_from_callable(
+                lambda: settings.clone(Web=web_overrides, debug=debug_value),
             )
             if settings_result.failure:
-                return flext_web.r[bool].fail(settings_result.error)
+                return r[bool].fail(settings_result.error)
             web_settings = settings_result.value
-            service_result = flext_web.web.create_service(web_settings)
+            service_result = web.create_service(web_settings)
             if service_result.failure:
-                return flext_web.r[bool].fail(service_result.error)
+                return r[bool].fail(service_result.error)
             started = service_result.value.start_service(
                 host=web_settings.Web.host,
                 port=web_settings.Web.port,
@@ -77,7 +74,7 @@ class FlextWebCli:
                 return started
             application = service_result.value.create_fastapi_app()
             if application.failure:
-                return flext_web.r[bool].from_failure(application)
+                return r[bool].from_failure(application)
             uvicorn.run(
                 application.value,
                 host=web_settings.Web.host,

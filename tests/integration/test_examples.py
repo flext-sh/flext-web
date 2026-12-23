@@ -10,8 +10,7 @@ import importlib.util
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-import flext_web
-import tests
+from tests import tm, web
 
 if TYPE_CHECKING:
     from types import ModuleType
@@ -37,14 +36,14 @@ class TestsFlextWebExamplesFullFunctionality:
 
     @staticmethod
     def _reset_public_runtime() -> None:
-        apps_result = flext_web.web.list_apps()
+        apps_result = web.list_apps()
         if apps_result.success:
             for app in apps_result.value:
                 if app.running:
-                    _ = flext_web.web.stop_app(app.id)
-        status_result = flext_web.web.service_status()
+                    _ = web.stop_app(app.id)
+        status_result = web.service_status()
         if status_result.success and status_result.value.status == "operational":
-            _ = flext_web.web.stop_service()
+            _ = web.stop_service()
 
     def setup_method(self) -> None:
         """Reset the shared public runtime before each example test."""
@@ -57,7 +56,7 @@ class TestsFlextWebExamplesFullFunctionality:
     def test_basic_service_example_exposes_main(self) -> None:
         """The basic service example stays importable and runnable."""
         module = self._load_example_module("basic_service.py", "basic_service")
-        tests.tm.ok(callable(module.FlextWebExamplesBasicService.main))
+        tm.ok(callable(module.FlextWebExamplesBasicService.main))
 
     def test_api_usage_example_uses_the_public_facade(self) -> None:
         """The API usage example delegates lifecycle operations to `web`."""
@@ -65,38 +64,38 @@ class TestsFlextWebExamplesFullFunctionality:
         example = module.FlextWebExamplesApiUsage
 
         health_result = example.check_service_health()
-        tests.tm.ok(health_result)
-        tests.tm.that(health_result.value.service, eq="flext-web")
+        tm.ok(health_result)
+        tm.that(health_result.value.service, eq="flext-web")
 
         create_result = example.create_application("example-app", 8191)
-        tests.tm.ok(create_result)
+        tm.ok(create_result)
 
         start_result = example.start_application(create_result.value.id)
-        tests.tm.ok(start_result)
-        tests.tm.ok(start_result.value.running)
+        tm.ok(start_result)
+        tm.ok(start_result.value.running)
 
         get_result = example.fetch_application_status(create_result.value.id)
-        tests.tm.ok(get_result)
-        tests.tm.that(get_result.value.id, eq=create_result.value.id)
+        tm.ok(get_result)
+        tm.that(get_result.value.id, eq=create_result.value.id)
 
         list_result = example.list_applications()
-        tests.tm.ok(list_result)
-        tests.tm.that(
+        tm.ok(list_result)
+        tm.that(
             any(app.id == create_result.value.id for app in list_result.value),
             eq=True,
         )
 
         stop_result = example.stop_application(create_result.value.id)
-        tests.tm.ok(stop_result)
-        tests.tm.fail(stop_result.value.running)
+        tm.ok(stop_result)
+        tm.fail(stop_result.value.running)
 
     def test_api_usage_demo_runs_full_lifecycle(self) -> None:
         """The lifecycle demo returns the projected applications after execution."""
         module = self._load_example_module("api_usage.py", "api_usage_demo")
         demo_result = module.FlextWebExamplesApiUsage().demo_application_lifecycle()
-        tests.tm.ok(demo_result)
-        tests.tm.that(demo_result.value, length=2)
-        tests.tm.ok(all(app.running is False for app in demo_result.value))
+        tm.ok(demo_result)
+        tm.that(demo_result.value, length=2)
+        tm.ok(all(app.running is False for app in demo_result.value))
 
 
 class TestsFlextWebExamples(TestsFlextWebExamplesFullFunctionality):

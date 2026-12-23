@@ -10,7 +10,7 @@ from typing import ClassVar
 
 from flext_tests import FlextTestsConstants
 
-from flext_web import FlextWebConstants
+from tests import FlextWebConstants
 
 
 class TestsFlextWebConstants(FlextWebConstants, FlextTestsConstants):

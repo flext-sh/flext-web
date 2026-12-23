@@ -10,8 +10,7 @@ import uuid
 from collections.abc import MutableMapping, Sequence
 from typing import override
 
-import flext_web
-from flext_web import m, p, s
+from flext_web import e, m, p, r, s, u
 
 
 class FlextWebEntities(s):
@@ -31,7 +30,7 @@ class FlextWebEntities(s):
         entity_id = str(uuid.uuid4())
         entity = m.Web.EntityData(data={"id": entity_id, **data.data})
         self._storage[entity_id] = entity
-        return flext_web.r[p.Web.EntityData].ok(entity)
+        return r[p.Web.EntityData].ok(entity)
 
     @override
     def execute(self) -> p.Result[bool]:
@@ -41,7 +40,7 @@ class FlextWebEntities(s):
             The resulting ``p.Result[bool]``.
 
         """
-        return flext_web.r[bool].ok(value=True)
+        return r[bool].ok(value=True)
 
     def fetch_entity(self, entity_id: str) -> p.Result[p.Web.EntityData]:
         """Fetch an entity by identifier.
@@ -50,12 +49,12 @@ class FlextWebEntities(s):
             The resulting ``p.Result[p.Web.EntityData]``.
 
         """
-        if not flext_web.u.to_str(entity_id):
-            return flext_web.e.fail_validation("entity_id", error="cannot be empty")
+        if not u.to_str(entity_id):
+            return e.fail_validation("entity_id", error="cannot be empty")
         entity = self._storage.get(entity_id)
         if entity is None:
-            return flext_web.e.fail_not_found("entity", entity_id)
-        return flext_web.r[p.Web.EntityData].ok(entity)
+            return e.fail_not_found("entity", entity_id)
+        return r[p.Web.EntityData].ok(entity)
 
     def list_entities(self) -> p.Result[Sequence[p.Web.EntityData]]:
         """List all registered entities.
@@ -64,7 +63,7 @@ class FlextWebEntities(s):
             The resulting ``p.Result[Sequence[p.Web.EntityData]]``.
 
         """
-        return flext_web.r[Sequence[p.Web.EntityData]].ok(list(self._storage.values()))
+        return r[Sequence[p.Web.EntityData]].ok(list(self._storage.values()))
 
 
 __all__: list[str] = ["FlextWebEntities"]
