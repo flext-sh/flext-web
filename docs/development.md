@@ -7,6 +7,7 @@
 - [Public API Rule](#public-api-rule)
 - [Settings Rule](#settings-rule)
 - [Service Rule](#service-rule)
+- [Operations over HTTP](#operations-over-http)
 - [Quality Rule](#quality-rule)
 
 <!-- TOC END -->
@@ -77,6 +78,65 @@ assert web.get_service_status().success
 assert web.start_service(host="127.0.0.1", port=8080).success
 assert web.stop_service().success
 ```
+## Operations over HTTP
+
+`web.application` serves the operations a service declares, without a hand-written route
+(ADR-041). The consumer names what it publishes and injects who may call it:
+
+```python
+from __future__ import annotations
+
+from flext_web import c, h, p, r, s, web
+
+
+class Clock(s[str]):
+    """Tell the zone."""
+
+    zone: str = "UTC"
+
+    @h.query()
+    def show(self) -> p.Result[str]:
+        """Show the zone.
+
+        Returns:
+            The zone.
+
+        """
+        return r[str].ok(self.zone)
+
+
+class Closed:
+    """Admit nobody."""
+
+    @staticmethod
+    def authorize(
+        authorization: str, *, required_scope: str | None = None
+    ) -> p.Result[frozenset[str]]:
+        """Refuse every caller.
+
+        Returns:
+            The refusal.
+
+        """
+        return r[frozenset[str]].fail(
+            f"no access to {required_scope}",
+            error_code=c.ErrorCode.AUTHENTICATION_ERROR,
+        )
+
+
+served = web.application(Clock, names=("show",), provide=Clock, authorizer=Closed())
+if served.failure:
+    raise RuntimeError(served.error)
+```
+
+- A query answers `GET /operations/<name>` and a command `POST /operations/<name>`.
+- `names` and `authorizer` have no default. An unknown name raises `TypeError`; a job or
+  an operation that needs a change ticket is refused.
+- The caller is admitted to `operation.scope` before the input is read, and the service
+  is built only for a valid input. The Keycloak provider of `flext-auth` fits the port.
+- `c.Web.OPERATION_FAILURE_STATUS` maps each failure code to a status. Any other code is
+  a 500, and the cause of a server-side failure goes to the log, never to the caller.
+
 ## Quality Rule
 
 Run the lint gate, the single `make check` gate and the native incremental Testmon route:
