@@ -86,7 +86,9 @@ assert web.stop_service().success
 ```python
 from __future__ import annotations
 
-from flext_web import c, h, p, r, s, web
+from flext_core import c, h, p, r, s
+
+from flext_web import web
 
 
 class Clock(s[str]):
