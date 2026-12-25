@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from flext_tests import FlextTestsProtocols
 
-from flext_web import FlextWebProtocols
+from tests import FlextWebProtocols
 
 
 class TestsFlextWebProtocols(FlextWebProtocols, FlextTestsProtocols):

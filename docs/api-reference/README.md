@@ -1,5 +1,7 @@
 # flext-web API Reference
 
+<!-- @flext-generated: full -->
+
 <!-- TOC START -->
 
 - [Source of Truth](#source-of-truth)
@@ -7,8 +9,6 @@
 - [Surface Summary](#surface-summary)
 
 <!-- TOC END -->
-
-<!-- AUTO-GENERATED — DO NOT EDIT MANUALLY -->
 
 This section is generated from public exports and real docstrings.
 
@@ -27,8 +27,8 @@ This section is generated from public exports and real docstrings.
 
 ## Surface Summary
 
-- Primary facades: `FlextWebVersion`, `FlextWebConfig`, `FlextWebSettings`, `FlextWeb`,
-  `FlextWebServiceBase`, `FlextWebCli` (+6 more)
+- Primary facades: `FlextWebVersion`, `FlextWebConfig`, `FlextWebModelsNamespace`,
+  `FlextWebSettings`, `FlextWeb`, `FlextWebServiceBase` (+6 more)
 - Generated module pages: `8`
 
 Back to [project docs](../index.md).

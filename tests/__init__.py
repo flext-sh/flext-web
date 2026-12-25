@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING
 from flext_core.lazy import install_lazy_exports
 
 if TYPE_CHECKING:
-    from flext_tests import api, td, tf, tk, tm
+    from flext_tests import api, d, e, h, r, td, tf, tk, tm, x
 
     from flext_web import (
         FlextWeb,
@@ -28,14 +28,9 @@ if TYPE_CHECKING:
         FlextWebUtilities,
         FlextWebVersion,
         config,
-        d,
-        e,
-        h,
         main,
-        r,
         settings,
         web,
-        x,
     )
     from flext_web.services import (
         FlextWebApp,
@@ -85,13 +80,13 @@ _LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
     "api": "flext_tests",
     "c": ".constants",
     "config": "flext_web",
-    "d": "flext_web",
-    "e": "flext_web",
-    "h": "flext_web",
+    "d": "flext_tests",
+    "e": "flext_tests",
+    "h": "flext_tests",
     "m": ".models",
     "main": "flext_web",
     "p": ".protocols",
-    "r": "flext_web",
+    "r": "flext_tests",
     "s": ".base",
     "settings": "flext_web",
     "t": ".typings",
@@ -101,7 +96,7 @@ _LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
     "tm": "flext_tests",
     "u": ".utilities",
     "web": "flext_web",
-    "x": "flext_web",
+    "x": "flext_tests",
 }
 __all__ = (
     "FlextWeb",

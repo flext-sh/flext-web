@@ -10,8 +10,7 @@ from typing import override
 
 from flext_tests import FlextTestsServiceBase
 
-import tests
-from tests import p
+from tests import TestsFlextWebSettings, m, p
 
 
 class TestsFlextWebServiceBase(FlextTestsServiceBase):
@@ -22,9 +21,7 @@ class TestsFlextWebServiceBase(FlextTestsServiceBase):
     @classmethod
     @override
     def runtime_bootstrap_options(cls) -> p.RuntimeBootstrapOptions:
-        return tests.m.RuntimeBootstrapOptions(
-            settings_type=tests.TestsFlextWebSettings
-        )
+        return m.RuntimeBootstrapOptions(settings_type=TestsFlextWebSettings)
 
 
 s = TestsFlextWebServiceBase

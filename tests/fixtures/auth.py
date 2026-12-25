@@ -11,24 +11,6 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from collections.abc import (
-    Iterable,
-    Iterator,
-    Mapping,
-    MutableMapping,
-    MutableSequence,
-    Sequence,
-)
-
-from collections.abc import (
-    Iterable,
-    Iterator,
-    Mapping,
-    MutableMapping,
-    MutableSequence,
-    Sequence,
-)
-
 import re
 from collections.abc import (
     Iterable,
@@ -38,9 +20,8 @@ from collections.abc import (
     MutableSequence,
     Sequence,
 )
-import flext_web
-import tests
-from tests import c, p
+
+from tests import FlextWebSettings, c, m, p
 
 
 class TestsFlextWebAuthFixture:
@@ -56,7 +37,7 @@ class TestsFlextWebAuthFixture:
                 and FLEXT_WEB_WEB__AUTH_PASSWORD.
 
         """
-        web_settings = flext_web.FlextWebSettings.fetch_global()
+        web_settings = FlextWebSettings.fetch_global()
         auth_username = web_settings.Web.auth_username
         auth_password = web_settings.Web.auth_password
         if not auth_username or not auth_password:
@@ -65,7 +46,7 @@ class TestsFlextWebAuthFixture:
                 "FLEXT_WEB_WEB__AUTH_PASSWORD"
             )
             raise RuntimeError(msg)
-        self.credentials = tests.m.Web.Credentials(
+        self.credentials = m.Web.Credentials(
             username=auth_username,
             password=auth_password,
         )
