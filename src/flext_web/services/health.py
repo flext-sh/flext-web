@@ -8,8 +8,7 @@ from __future__ import annotations
 
 from typing import override
 
-import flext_web
-from flext_web import p, s
+from flext_web import c, m, p, r, s, u
 
 
 class FlextWebHealth(s):
@@ -23,19 +22,19 @@ class FlextWebHealth(s):
             The resulting ``p.Result[bool]``.
 
         """
-        return flext_web.r[bool].ok(value=True)
+        return r[bool].ok(value=True)
 
     @staticmethod
     def dashboard_metrics() -> p.Result[p.Web.MetricsResponse]:
         """Return metrics projected from the protocol runtime registry."""
-        metrics = flext_web.u.Web.WebMonitoring.web_metrics()
+        metrics = u.Web.WebMonitoring.web_metrics()
         components = list(metrics.keys()) or [
             "requests",
             "errors",
             "avg_response_time_ms",
         ]
-        return flext_web.r[p.Web.MetricsResponse].ok(
-            flext_web.m.Web.MetricsResponse(
+        return r[p.Web.MetricsResponse].ok(
+            m.Web.MetricsResponse(
                 service_status=FlextWebHealth.service_status_label(),
                 components=components,
             ),
@@ -44,28 +43,28 @@ class FlextWebHealth(s):
     @staticmethod
     def health_status() -> p.Result[p.Web.HealthResponse]:
         """Return health status from the protocol runtime registry."""
-        payload = flext_web.u.Web.WebMonitoring.web_health_status()
+        payload = u.Web.WebMonitoring.web_health_status()
         service_value = payload.get("service")
         status_value = payload.get("status")
         if not isinstance(service_value, str) or not isinstance(status_value, str):
-            return flext_web.r[p.Web.HealthResponse].fail(
+            return r[p.Web.HealthResponse].fail(
                 "Health monitoring payload is incomplete",
             )
-        return flext_web.r[p.Web.HealthResponse].ok(
-            flext_web.m.Web.HealthResponse(
+        return r[p.Web.HealthResponse].ok(
+            m.Web.HealthResponse(
                 status=status_value,
                 service=service_value,
-                timestamp=flext_web.u.generate_iso_timestamp(),
+                timestamp=u.generate_iso_timestamp(),
             ),
         )
 
     @staticmethod
     def service_status_label() -> str:
         """Return the canonical service status label from runtime state."""
-        if flext_web.u.Web.service_state["service_running"]:
-            operational_label: str = flext_web.c.Web.ResponseStatus.OPERATIONAL.value
+        if u.Web.service_state["service_running"]:
+            operational_label: str = c.Web.ResponseStatus.OPERATIONAL.value
             return operational_label
-        stopped_label: str = flext_web.c.Web.Status.STOPPED.value
+        stopped_label: str = c.Web.Status.STOPPED.value
         return stopped_label
 
 

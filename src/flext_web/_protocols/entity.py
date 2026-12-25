@@ -54,7 +54,7 @@ class FlextWebProtocolsEntity:
 
         @property
         def can_restart(self) -> bool:
-            """Whether application can be restarted using u.in_() DSL pattern."""
+            """Whether the application can be restarted."""
             ...
 
         @property

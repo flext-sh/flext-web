@@ -1,12 +1,12 @@
 # flext-web API Overview
 
+<!-- @flext-generated: full -->
+
 <!-- TOC START -->
 
 - [Next Pages](#next-pages)
 
 <!-- TOC END -->
-
-<!-- AUTO-GENERATED — DO NOT EDIT MANUALLY -->
 
 - Package: `flext_web`
 - Version: `0.12.0`
@@ -19,12 +19,13 @@
   :: Typed
 - Project class: `domain`
 - Keywords: `enterprise`, `fastapi`, `flext`, `frontend`, `typed`, `web`
-- Main facades: `FlextWebVersion`, `FlextWebConfig`, `FlextWebSettings`, `FlextWeb`,
-  `FlextWebServiceBase`, `FlextWebCli`, `FlextWebConstants`, `FlextWebModels` (+4 more)
+- Main facades: `FlextWebVersion`, `FlextWebConfig`, `FlextWebModelsNamespace`,
+  `FlextWebSettings`, `FlextWeb`, `FlextWebServiceBase`, `FlextWebCli`,
+  `FlextWebConstants` (+4 more)
 - Alias exports: `s`, `c`, `m`, `p`, `t`, `u`, `d`, `e`, `h`, `r`, `x`
 - Public symbol exports: `FlextWebVersion`, `FlextWebConfig`, `config`,
-  `FlextWebSettings`, `settings`, `FlextWeb`, `web`, `FlextWebServiceBase`,
-  `FlextWebCli`, `main` (+6 more)
+  `FlextWebModelsNamespace`, `FlextWebSettings`, `settings`, `FlextWeb`, `web`,
+  `FlextWebServiceBase`, `FlextWebCli` (+6 more)
 - Exported module shortcuts: *none*
 - Generated module pages: `8`
 

@@ -9,8 +9,7 @@ from __future__ import annotations
 
 from typing import ClassVar, override
 
-import flext_web
-from flext_web import m, p, s, settings
+from flext_web import FlextWebSettings, __version__, c, m, p, r, s, u
 
 
 class FlextWebHandlers(s):
@@ -31,36 +30,35 @@ class FlextWebHandlers(s):
     def handle_create_app(
         cls,
         name: str,
-        port: int = settings.Web.port,
-        host: str = settings.Web.host,
+        port: int | None = None,
+        host: str | None = None,
     ) -> p.Result[p.Web.Entity]:
         """Handle application creation requests.
 
         Args:
         name: Application name
-        port: Application port
-        host: Application host
+        port: Application port; the configured port when omitted
+        host: Application host; the configured host when omitted
 
         Returns:
         r containing created application or error
 
         """
+        web_settings = FlextWebSettings.fetch_global().Web
         app_id = m.Web.Entity.format_id_from_name(name)
         app = m.Web.Entity(
             id=app_id,
             name=name,
-            port=port,
-            host=host,
-            status=flext_web.c.Web.Status.STOPPED.value,
-            environment=flext_web.c.Web.Name.DEVELOPMENT.value,
+            port=port if port is not None else web_settings.port,
+            host=host if host is not None else web_settings.host,
+            status=c.Web.Status.STOPPED.value,
+            environment=c.Web.Name.DEVELOPMENT.value,
             debug_mode=False,
             metrics={},
             web_events=[],
             domain_events=[],
         )
-        return app.validate_business_rules().flat_map(
-            lambda _: flext_web.r[p.Web.Entity].ok(app)
-        )
+        return app.validate_business_rules().flat_map(lambda _: r[p.Web.Entity].ok(app))
 
     @classmethod
     def handle_start_app(cls, app: p.Web.Entity) -> p.Result[p.Web.Entity]:
@@ -96,7 +94,7 @@ class FlextWebHandlers(s):
         r containing detailed system information.
 
         """
-        return flext_web.r[p.Web.SystemInfo].ok(
+        return r[p.Web.SystemInfo].ok(
             m.Web.SystemInfo(
                 service_name="FLEXT Web Interface",
                 service_type="web_api",
@@ -105,7 +103,7 @@ class FlextWebHandlers(s):
                 integrations=[
                     "flext-core",
                     "pydantic",
-                    flext_web.c.Web.FRAMEWORK_FASTAPI,
+                    c.Web.FRAMEWORK_FASTAPI,
                 ],
                 capabilities=[
                     "application_management",
@@ -124,16 +122,16 @@ class FlextWebHandlers(s):
         r containing health status information.
 
         """
-        return flext_web.r[p.Web.HealthStatus].ok(
+        return r[p.Web.HealthStatus].ok(
             m.Web.HealthStatus(
-                status=flext_web.c.Web.ResponseStatus.HEALTHY.value,
-                service=flext_web.c.Web.SERVICE_NAME,
-                version=flext_web.__version__,
-                timestamp=flext_web.u.generate_iso_timestamp(),
+                status=c.Web.ResponseStatus.HEALTHY.value,
+                service=c.Web.SERVICE_NAME,
+                version=__version__,
+                timestamp=u.generate_iso_timestamp(),
                 components={
-                    "web_service": flext_web.c.Web.ResponseStatus.OPERATIONAL.value,
-                    "configuration": flext_web.c.Web.MESSAGE_CONFIG_LOADED,
-                    "handlers": flext_web.c.Web.MESSAGE_HANDLERS_REGISTERED,
+                    "web_service": c.Web.ResponseStatus.OPERATIONAL.value,
+                    "configuration": c.Web.MESSAGE_CONFIG_LOADED,
+                    "handlers": c.Web.MESSAGE_HANDLERS_REGISTERED,
                 },
             ),
         )
@@ -147,7 +145,7 @@ class FlextWebHandlers(s):
             failure contains error message
 
         """
-        return flext_web.r[bool].ok(value=True)
+        return r[bool].ok(value=True)
 
 
 __all__: list[str] = ["FlextWebHandlers"]

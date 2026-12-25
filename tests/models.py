@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from flext_tests import FlextTestsModels
 
-from flext_web import FlextWebModels
+from tests import FlextWebModels
 
 
 class TestsFlextWebModels(FlextWebModels, FlextTestsModels):

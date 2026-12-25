@@ -26,12 +26,13 @@ if TYPE_CHECKING:
         __version_info__,
     )
     from flext_web._config import FlextWebConfig, config
+    from flext_web._models import FlextWebModelsNamespace
     from flext_web._settings import FlextWebSettings, settings
     from flext_web.api import FlextWeb, web
     from flext_web.base import FlextWebServiceBase, s
     from flext_web.cli import FlextWebCli, main
     from flext_web.constants import FlextWebConstants, c
-    from flext_web.models import FlextWebModels, FlextWebModelsNamespace, m
+    from flext_web.models import FlextWebModels, m
     from flext_web.protocols import FlextWebProtocols, p
     from flext_web.typings import FlextWebTypes, t
     from flext_web.utilities import FlextWebUtilities, u
@@ -43,7 +44,7 @@ _LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
     "FlextWebConfig": "._config",
     "FlextWebConstants": ".constants",
     "FlextWebModels": ".models",
-    "FlextWebModelsNamespace": ".models",
+    "FlextWebModelsNamespace": "._models",
     "FlextWebProtocols": ".protocols",
     "FlextWebServiceBase": ".base",
     "FlextWebSettings": "._settings",

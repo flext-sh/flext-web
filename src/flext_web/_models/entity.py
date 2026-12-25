@@ -10,11 +10,9 @@ import uuid
 from collections.abc import MutableMapping, MutableSequence
 from typing import TYPE_CHECKING, Annotated, override
 
-import flext_cli
-from flext_cli import m
+from flext_cli import m, u
 
-import flext_web
-from flext_web import c, p, t
+from flext_web import FlextWebSettings, c, p, r, t
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -98,11 +96,11 @@ class FlextWebModelsEntity:
                 max_length=c.Web.SECURITY_MAX_HOST_LENGTH,
                 description="Application host address",
             ),
-        ] = m.Field(default_factory=lambda: flext_web.settings.Web.host)
+        ] = m.Field(default_factory=lambda: FlextWebSettings.fetch_global().Web.host)
         port: Annotated[
             t.PortNumber,
             m.Field(description="Application port number"),
-        ] = m.Field(default_factory=lambda: flext_web.settings.Web.port)
+        ] = m.Field(default_factory=lambda: FlextWebSettings.fetch_global().Web.port)
         status: Annotated[
             c.Web.Status | str,
             m.Field(description="Current application status"),
@@ -136,7 +134,7 @@ class FlextWebModelsEntity:
             m.Field(default=c.Web.Name.DEVELOPMENT.value)
         )
         debug_mode: Annotated[bool, m.Field(description="Debug mode enabled flag")] = (
-            m.Field(default_factory=lambda: flext_web.settings.debug)
+            m.Field(default_factory=lambda: FlextWebSettings.fetch_global().debug)
         )
         metrics: Annotated[
             MutableMapping[str, t.Scalar],
@@ -193,7 +191,7 @@ class FlextWebModelsEntity:
             ssl_ports = c.Web.SECURITY_SSL_PORTS
             protocol = (
                 c.Web.DEFAULT_HTTPS_PROTOCOL
-                if flext_cli.u.in_(self.port, ssl_ports)
+                if u.in_(self.port, ssl_ports)
                 else c.Web.DEFAULT_HTTP_PROTOCOL
             )
             return f"{protocol}://{self.host}:{self.port}"
@@ -212,7 +210,7 @@ class FlextWebModelsEntity:
                 Formatted application ID
 
             """
-            return flext_cli.u.format_app_id(name)
+            return u.format_app_id(name)
 
         def add_web_event(self, event_name: str) -> p.Result[bool]:
             """Add web-specific event (not domain event).
@@ -226,9 +224,9 @@ class FlextWebModelsEntity:
 
             """
             if not event_name.strip():
-                return flext_web.r[bool].fail("Event name cannot be empty")
+                return r[bool].fail("Event name cannot be empty")
             self.web_events.append(event_name)
-            return flext_web.r[bool].ok(value=True)
+            return r[bool].ok(value=True)
 
         def add_domain_event(
             self,
@@ -242,20 +240,18 @@ class FlextWebModelsEntity:
 
             """
             if not event_type.strip():
-                return flext_web.r[p.DomainEvent].fail(
+                return r[p.DomainEvent].fail(
                     "Domain event name must be a non-empty string",
                 )
             if event_type.isdigit():
-                return flext_web.r[p.DomainEvent].fail(
-                    "Domain event name cannot be numeric-only"
-                )
-            entry = flext_cli.u.add_domain_event(
+                return r[p.DomainEvent].fail("Domain event name cannot be numeric-only")
+            entry = u.add_domain_event(
                 self,
                 event_type=event_type,
                 data=data,
                 aggregate_id=self.id,
             )
-            return flext_web.r[p.DomainEvent].ok(entry)
+            return r[p.DomainEvent].ok(entry)
 
         def health_status(self) -> t.ConfigurationMapping:
             """Get comprehensive health status.
@@ -287,10 +283,10 @@ class FlextWebModelsEntity:
             self.status = status
             event_result = self.add_web_event(event_name)
             if event_result.failure:
-                return flext_web.r[FlextWebModelsEntity.Entity].fail(
+                return r[FlextWebModelsEntity.Entity].fail(
                     f"Failed to add web event: {event_result.error}",
                 )
-            return flext_web.r[FlextWebModelsEntity.Entity].ok(self)
+            return r[FlextWebModelsEntity.Entity].ok(self)
 
         def restart(self) -> p.Result[FlextWebModelsEntity.Entity]:
             """Restart the application.
@@ -300,7 +296,7 @@ class FlextWebModelsEntity:
 
             """
             if not self.can_restart:
-                return flext_web.r[FlextWebModelsEntity.Entity].fail(
+                return r[FlextWebModelsEntity.Entity].fail(
                     "Cannot restart in current state",
                 )
             return self._enter_status(
@@ -321,7 +317,7 @@ class FlextWebModelsEntity:
 
             """
             if self.status == c.Web.Status.RUNNING.value:
-                return flext_web.r[FlextWebModelsEntity.Entity].fail("already running")
+                return r[FlextWebModelsEntity.Entity].fail("already running")
             return self._enter_status(c.Web.Status.RUNNING.value, "ApplicationStarted")
 
         def stop(self) -> p.Result[FlextWebModelsEntity.Entity]:
@@ -332,7 +328,7 @@ class FlextWebModelsEntity:
 
             """
             if self.status != c.Web.Status.RUNNING.value:
-                return flext_web.r[FlextWebModelsEntity.Entity].fail("not running")
+                return r[FlextWebModelsEntity.Entity].fail("not running")
             return self._enter_status(c.Web.Status.STOPPED.value, "ApplicationStopped")
 
         def update_metrics(
@@ -348,16 +344,12 @@ class FlextWebModelsEntity:
             """
             supported_metrics = {"requests", "errors", "uptime", "avg_response_time_ms"}
             if not all(key in supported_metrics for key in new_metrics):
-                return flext_web.r[bool].fail(
-                    "Metrics must be a dict of supported metric keys"
-                )
+                return r[bool].fail("Metrics must be a dict of supported metric keys")
             self.metrics.update(new_metrics)
             event_result = self.add_web_event("MetricsUpdated")
             if event_result.failure:
-                return flext_web.r[bool].fail(
-                    f"Failed to add web event: {event_result.error}"
-                )
-            return flext_web.r[bool].ok(value=True)
+                return r[bool].fail(f"Failed to add web event: {event_result.error}")
+            return r[bool].ok(value=True)
 
         def validate_business_rules(self) -> p.Result[bool]:
             """Validate application business rules (Aggregate validation).
@@ -370,17 +362,15 @@ class FlextWebModelsEntity:
             """
             min_name_length = c.Web.VALIDATION_NAME_LENGTH_RANGE[0]
             if len(self.name) < min_name_length:
-                return flext_web.r[bool].fail(
+                return r[bool].fail(
                     f"App name must be at least {min_name_length} characters",
                 )
 
             min_port = c.Web.VALIDATION_PORT_RANGE[0]
             max_port = c.Web.VALIDATION_PORT_RANGE[1]
             if not (min_port <= self.port <= max_port):
-                return flext_web.r[bool].fail(
-                    f"Port must be between {min_port} and {max_port}"
-                )
-            return flext_web.r[bool].ok(value=True)
+                return r[bool].fail(f"Port must be between {min_port} and {max_port}")
+            return r[bool].ok(value=True)
 
     class EntityConfig(m.Value):
         """Application entity configuration (Value Object).
@@ -392,7 +382,7 @@ class FlextWebModelsEntity:
         app_name: Annotated[
             str,
             m.Field(
-                default_factory=lambda: flext_web.settings.Web.app_name,
+                default_factory=lambda: FlextWebSettings.fetch_global().Web.app_name,
                 min_length=c.Web.VALIDATION_NAME_LENGTH_RANGE[0],
                 max_length=c.Web.VALIDATION_NAME_LENGTH_RANGE[1],
                 description="Application name",
@@ -401,7 +391,7 @@ class FlextWebModelsEntity:
         host: Annotated[
             str,
             m.Field(
-                default_factory=lambda: flext_web.settings.Web.host,
+                default_factory=lambda: FlextWebSettings.fetch_global().Web.host,
                 min_length=1,
                 max_length=c.Web.SECURITY_MAX_HOST_LENGTH,
                 description="Application host address",
@@ -410,21 +400,21 @@ class FlextWebModelsEntity:
         port: Annotated[
             t.PortNumber,
             m.Field(
-                default_factory=lambda: flext_web.settings.Web.port,
+                default_factory=lambda: FlextWebSettings.fetch_global().Web.port,
                 description="Application port number",
             ),
         ]
         debug: Annotated[
             bool,
             m.Field(
-                default_factory=lambda: flext_web.settings.debug,
+                default_factory=lambda: FlextWebSettings.fetch_global().debug,
                 description="Debug mode flag",
             ),
         ]
         secret_key: Annotated[
             str,
             m.Field(
-                default_factory=lambda: flext_web.settings.Web.secret_key,
+                default_factory=lambda: FlextWebSettings.fetch_global().Web.secret_key,
                 min_length=c.Web.SECURITY_MIN_SECRET_KEY_LENGTH,
                 description="Application secret key",
             ),

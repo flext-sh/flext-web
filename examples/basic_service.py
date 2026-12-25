@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import os
 
-import flext_web
+from examples import web
 
 
 class FlextWebExamplesBasicService:
@@ -17,7 +17,7 @@ class FlextWebExamplesBasicService:
     @staticmethod
     def main() -> None:
         """Start flext-web using validated namespaced settings and the facade."""
-        settings = flext_web.web.settings.clone(
+        settings = web.settings.clone(
             Web={
                 "host": "127.0.0.1",
                 "port": 8000,
@@ -25,7 +25,7 @@ class FlextWebExamplesBasicService:
             },
             debug=True,
         )
-        _ = flext_web.web.start_service(
+        _ = web.start_service(
             host=settings.Web.host,
             port=settings.Web.port,
             debug=settings.debug,
