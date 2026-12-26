@@ -10,8 +10,7 @@ from typing import Annotated
 
 from flext_cli import m
 
-import flext_web
-from flext_web import c
+from flext_web import FlextWebSettings, c
 
 
 class FlextWebModelsConfig:
@@ -40,31 +39,21 @@ class FlextWebModelsConfig:
             m.Field(
                 # Resolve the current global singleton lazily (the module-level
                 # `settings` capture goes stale when the singleton is replaced).
-                default_factory=lambda: (
-                    flext_web.FlextWebSettings.fetch_global().Web.app_name
-                ),
+                default_factory=lambda: FlextWebSettings.fetch_global().Web.app_name,
                 min_length=c.Web.VALIDATION_NAME_LENGTH_RANGE[0],
                 max_length=c.Web.VALIDATION_NAME_LENGTH_RANGE[1],
                 description="FastAPI application title",
             ),
         ] = m.Field(
-            default_factory=lambda: (
-                flext_web.FlextWebSettings.fetch_global().Web.app_name
-            ),
+            default_factory=lambda: FlextWebSettings.fetch_global().Web.app_name,
         )
         version: Annotated[
             str,
             m.Field(
-                default_factory=lambda: (
-                    flext_web.FlextWebSettings.fetch_global().Web.version
-                ),
+                default_factory=lambda: FlextWebSettings.fetch_global().Web.version,
                 description="Application version",
             ),
-        ] = m.Field(
-            default_factory=lambda: (
-                flext_web.FlextWebSettings.fetch_global().Web.version
-            )
-        )
+        ] = m.Field(default_factory=lambda: FlextWebSettings.fetch_global().Web.version)
         description: Annotated[
             str,
             m.Field(

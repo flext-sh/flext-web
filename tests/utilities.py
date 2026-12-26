@@ -12,8 +12,7 @@ from typing import TYPE_CHECKING
 
 from flext_tests import FlextTestsUtilities
 
-from flext_web import FlextWebUtilities
-from tests import c
+from tests import FlextWebUtilities, c
 
 if TYPE_CHECKING:
     from typing import ClassVar
