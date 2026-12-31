@@ -10,7 +10,7 @@ from __future__ import annotations
 from typing import ClassVar, override
 
 import flext_web
-from flext_web import m, p, s, settings
+from flext_web import m, p, s
 
 
 class FlextWebHandlers(s):
@@ -31,8 +31,8 @@ class FlextWebHandlers(s):
     def handle_create_app(
         cls,
         name: str,
-        port: int = settings.Web.port,
-        host: str = settings.Web.host,
+        port: int | None = None,
+        host: str | None = None,
     ) -> p.Result[p.Web.Entity]:
         """Handle application creation requests.
 
@@ -49,8 +49,8 @@ class FlextWebHandlers(s):
         app = m.Web.Entity(
             id=app_id,
             name=name,
-            port=port,
-            host=host,
+            port=flext_web.settings.Web.port if port is None else port,
+            host=flext_web.settings.Web.host if host is None else host,
             status=flext_web.c.Web.Status.STOPPED.value,
             environment=flext_web.c.Web.Name.DEVELOPMENT.value,
             debug_mode=False,
