@@ -103,6 +103,20 @@ class FlextWebProtocolsResponses:
             ...
 
     @runtime_checkable
+    class OperationFailure(FlextCliProtocols.BaseModel, Protocol):
+        """Structural data contract projected from the owning model."""
+
+        @property
+        def code(self) -> str:
+            """Failure code."""
+            ...
+
+        @property
+        def message(self) -> str:
+            """Text that is safe to show."""
+            ...
+
+    @runtime_checkable
     class HealthResponse(FlextCliProtocols.BaseModel, Protocol):
         """Structural data contract projected from the owning model."""
 

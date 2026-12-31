@@ -48,6 +48,11 @@ class FlextWebProtocolsWebMessage:
         """Structural data contract projected from the owning model."""
 
         @property
+        def elapsed_time(self) -> t.NonNegativeFloat | None:
+            """Response elapsed time in seconds."""
+            ...
+
+        @property
         def response_id(self) -> str:
             """Unique response identifier."""
             ...
