@@ -10,8 +10,8 @@ import sys
 from collections.abc import MutableMapping
 from typing import TYPE_CHECKING, Annotated, override
 
+import flext_cli
 import uvicorn
-from flext_cli import cli
 
 import flext_web
 from flext_web import m, p, s
@@ -104,11 +104,11 @@ class FlextWebCli:
             The resulting ``cli_p.Cli.Application``.
 
         """
-        app = cli.create_app_with_common_params(
+        app = flext_cli.cli.create_app_with_common_params(
             name="flext-web",
             help_text="flext-web HTTP service launcher.",
         )
-        cli.register_result_routes(
+        flext_cli.cli.register_result_routes(
             app,
             [
                 m.Cli.ResultCommandRoute(
@@ -140,12 +140,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     """
     args = list(argv) if argv is not None else sys.argv[1:]
     app = FlextWebCli.build_app()
-    outcome = cli.execute_app(
+    outcome = flext_cli.cli.execute_app(
         app,
         prog_name="flext-web",
         args=args or ["--help"],
     )
-    return cli.finalize_result(outcome)
+    return flext_cli.cli.finalize_result(outcome)
 
 
 __all__: list[str] = ["FlextWebCli", "main"]
