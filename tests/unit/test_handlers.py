@@ -6,6 +6,10 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+import sys
+
+import pytest
+
 import flext_web
 import tests
 
@@ -47,6 +51,63 @@ class TestsFlextWebHandlers:
         tests.tm.ok(result)
         tests.tm.that(result.value, is_=list)
         tests.tm.ok(any(app.name == "test-app" for app in result.value))
+
+    @staticmethod
+    @pytest.mark.slow
+    def test_invalid_setting_fails_at_use_never_at_import() -> None:
+        """Importing builds no settings; creating with a default does."""
+        invalid = tests.m.Cli.RunRequest(env={"FLEXT_WEB_WEB__PORT": "-1"})
+        for arguments in (
+            ["-c", "import flext_web, flext_web.cli, flext_web.services.handlers"],
+            [
+                "-c",
+                (
+                    "import flext_cli, flext_web.cli; "
+                    "raise SystemExit('cli' in vars(flext_cli))"
+                ),
+            ],
+            ["-m", "flext_web", "--help"],
+        ):
+            tests.tm.ok(tests.u.Cli.run([sys.executable, *arguments], invalid))
+        used = tests.u.Cli.run(
+            [
+                sys.executable,
+                "-c",
+                "import flext_web; flext_web.web.handle_create_app('demo-app')",
+            ],
+            invalid,
+        )
+        tests.tm.fail(used)
+        tests.tm.that(used.error, has="ValidationError")
+        tests.tm.that(used.error, has="Web.port")
+
+    @staticmethod
+    @pytest.mark.slow
+    def test_handle_create_app_defaults_come_from_settings() -> None:
+        """Omitted host and port are read from settings; explicit values win."""
+        configured = tests.u.Cli.run(
+            [
+                sys.executable,
+                "-c",
+                (
+                    "import flext_web; app = "
+                    "flext_web.web.handle_create_app('demo-app').unwrap(); "
+                    "print(app.host, app.port)"
+                ),
+            ],
+            tests.m.Cli.RunRequest(
+                env={
+                    "FLEXT_WEB_WEB__HOST": "127.0.0.2",
+                    "FLEXT_WEB_WEB__PORT": "8765",
+                }
+            ),
+        )
+        tests.tm.ok(configured)
+        tests.tm.that(configured.value.stdout, has="127.0.0.2 8765")
+        explicit = flext_web.web.handle_create_app("demo-app", 8123, "127.0.0.1")
+        tests.tm.ok(explicit)
+        tests.tm.that(explicit.value.port, eq=8123)
+        tests.tm.that(explicit.value.host, eq="127.0.0.1")
 
     @staticmethod
     def test_health_check_projection() -> None:
