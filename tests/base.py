@@ -14,7 +14,9 @@ import tests
 from tests import p
 
 
-class TestsFlextWebServiceBase(FlextTestsServiceBase):
+class TestsFlextWebServiceBase[TDomainResult: p.Base](
+    FlextTestsServiceBase[TDomainResult],
+):
     """Web test service base with source and test settings namespaces."""
 
     # NOTE (multi-agent): flext-tests owns fetch_settings; this project
