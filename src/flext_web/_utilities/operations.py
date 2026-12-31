@@ -175,11 +175,12 @@ class FlextWebUtilitiesOperations:
                 One text per name, or every text of a repeatable name.
 
             """
-            return {
-                name: values if name in self._repeatable else values[-1]
+            query: dict[str, t.JsonValue] = {
+                name: [*values] if name in self._repeatable else values[-1]
                 for name in request.query_params
                 if (values := request.query_params.getlist(name))
             }
+            return query
 
         def _refusal(self, failure: p.FailureLike) -> JSONResponse:
             """Answer a failure with the status its code maps to.
