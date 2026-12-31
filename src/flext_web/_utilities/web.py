@@ -13,6 +13,7 @@ from flext_cli import r, u
 
 import flext_web
 from flext_web import t
+from flext_web._utilities import FlextWebUtilitiesOperations
 
 if TYPE_CHECKING:
     from collections.abc import MutableMapping
@@ -25,7 +26,7 @@ if TYPE_CHECKING:
     from collections.abc import Callable
 
 
-class FlextWebUtilitiesWeb:
+class FlextWebUtilitiesWeb(FlextWebUtilitiesOperations):
     """Web runtime registries and protocol-backing utilities."""
 
     service_state: ClassVar[MutableMapping[str, bool]] = {

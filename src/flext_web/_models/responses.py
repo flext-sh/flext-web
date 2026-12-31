@@ -49,6 +49,12 @@ class FlextWebModelsResponses:
             is_running: bool = self.status == flext_web.c.Web.Status.RUNNING.value
             return is_running
 
+    class OperationFailure(m.Value):
+        """Answer of the HTTP transport to a failed operation."""
+
+        code: Annotated[str, m.Field(description="Failure code")]
+        message: Annotated[str, m.Field(description="Text that is safe to show")]
+
     class HealthResponse(m.Value):
         """Health check response model."""
 

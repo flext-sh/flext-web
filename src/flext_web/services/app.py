@@ -14,11 +14,7 @@ from typing import TYPE_CHECKING, override
 from fastapi import FastAPI
 
 import flext_web
-from flext_web import p, s
-
-if TYPE_CHECKING:
-    from flext_web import t
-
+from flext_web import p, s, t
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -186,6 +182,50 @@ class FlextWebApp(s):
                 version=fastapi_config.version,
             )
         return result
+
+    def application(
+        self,
+        service_type: type[p.Service[p.Base]],
+        *,
+        names: tuple[str, ...],
+        provide: Callable[[], p.Service[p.Base]],
+        authorizer: p.Web.OperationAuthorizer,
+    ) -> p.Result[FastAPI]:
+        """Serve the named operations of a service over HTTP (ADR-041).
+
+        A query is a GET and a command is a POST under ``/operations``. The
+        caller is admitted to the scope of the operation before its input is
+        read, and the service is built only for a valid input.
+
+        Args:
+            service_type: Service class that declares the operations.
+            names: Operations to publish, by method name; there is no default.
+            provide: Builds the service once the input is valid.
+            authorizer: Admits a caller to a scope; there is no default.
+
+        Returns:
+            The application, or a failure for an operation whose policy HTTP
+            cannot honour. An unknown name raises ``TypeError``.
+
+        """
+        operations = flext_web.u.service_operations(service_type, names=names)
+        refused = [
+            operation.name
+            for operation in operations
+            if operation.execution_mode != "inline" or operation.requires_ticket
+        ]
+        if refused:
+            return flext_web.r[FastAPI].fail(
+                flext_web.c.Web.OPERATION_POLICY_UNSUPPORTED.format(
+                    names=", ".join(refused)
+                ),
+                error_code=flext_web.c.ErrorCode.CONFIGURATION_ERROR,
+            )
+        return self.create_fastapi_app().map(
+            lambda app: flext_web.u.Web.publish_operations(
+                app, operations, provide=provide, authorizer=authorizer
+            )
+        )
 
     class HealthHandler:
         """Health check handler with single responsibility.

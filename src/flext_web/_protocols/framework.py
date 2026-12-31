@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING, Protocol, runtime_checkable
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from flext_web import t
+    from flext_web import p, t
 
 
 class FlextWebProtocolsFramework:
@@ -24,6 +24,25 @@ class FlextWebProtocolsFramework:
         @property
         def status_code(self) -> int:
             """The HTTP status code."""
+            ...
+
+    @runtime_checkable
+    class OperationAuthorizer(Protocol):
+        """Admission of one caller to one scope, injected by the consumer."""
+
+        def authorize(
+            self, authorization: str, *, required_scope: str | None = None
+        ) -> p.Result[frozenset[str]]:
+            """Admit the caller of an ``Authorization`` header to one scope.
+
+            Args:
+                authorization: Header value, empty when the caller sent none.
+                required_scope: Scope the operation declares.
+
+            Returns:
+                The granted scopes, or a failure whose code the transport maps.
+
+            """
             ...
 
     @runtime_checkable

@@ -6,6 +6,7 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+from enum import StrEnum, unique
 from typing import ClassVar
 
 from flext_tests import FlextTestsConstants
@@ -26,6 +27,13 @@ class TestsFlextWebConstants(FlextWebConstants, FlextTestsConstants):
         PORT_END: ClassVar[int] = 9999
         TEST_METHOD: ClassVar[str] = "GET"
         TEST_CONTENT_TYPE: ClassVar[str] = "application/json"
+
+        @unique
+        class TransferLevel(StrEnum):
+            """Levels of a transfer."""
+
+            LOW = "low"
+            HIGH = "high"
 
 
 c = TestsFlextWebConstants
